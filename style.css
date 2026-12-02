@@ -6841,6 +6841,7 @@ input:focus-visible {
 ========================================================= */
 
 .article-header {
+    border-radius: 15px;
     padding: 80px 0 65px;
     background:
         linear-gradient(
@@ -7615,6 +7616,9 @@ input:focus-visible {
 
     }
 
+#articleTitle{
+    color: white;
+}
 
     .article-title {
 
@@ -7728,5 +7732,12 @@ input:focus-visible {
    FIM DO SISTEMA EDITORIAL V2.0
 ========================================================= */
 
-/*.article-header{
-    color: #2C2C2C;} */
+#pageTitle{
+    color: #FFFFFF;
+    padding-left: 10px;
+}
+
+#articleTitle{
+    color: #FFFFFF;
+    padding-left: 10px;
+}
