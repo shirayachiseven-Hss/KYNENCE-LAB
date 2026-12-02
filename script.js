@@ -2569,21 +2569,19 @@ window.inicializarComparacaoIndicadores =
 let KYNENCE_PAGINA_INICIALIZADA = false;
 
 
-function inicializarPaginaKynence() {
+
+async function inicializarPaginaKynence() {
 
     // Impede inicialização duplicada
     if (KYNENCE_PAGINA_INICIALIZADA) {
         return;
     }
 
-
     KYNENCE_PAGINA_INICIALIZADA = true;
-
 
     console.log(
         "[KYNENCE] Inicializando página..."
     );
-
 
     // --------------------------------------------------------
     // Interface principal
@@ -2593,10 +2591,32 @@ function inicializarPaginaKynence() {
 
     atualizarAnoFooter();
 
+    // --------------------------------------------------------
+    // Aguarda sincronização dos artigos
+    // --------------------------------------------------------
+
+    if (window.KYNENCE_ARTIGOS_READY) {
+
+        try {
+
+            await window.KYNENCE_ARTIGOS_READY;
+
+            console.log(
+                "[KYNENCE] Catálogo de artigos sincronizado."
+            );
+
+        } catch (error) {
+
+            console.error(
+                "[KYNENCE] Erro na sincronização dos artigos:",
+                error
+            );
+        }
+    }
+
     carregarArtigoDestaque();
 
     carregarArtigosRecentes();
-
 
     // --------------------------------------------------------
     // KYNENCE DATA
@@ -2608,14 +2628,12 @@ function inicializarPaginaKynence() {
 
     inicializarComparacaoIndicadores();
 
-
     console.log(
         "[KYNENCE] Interface inicializada."
     );
 
-
     // --------------------------------------------------------
-    // API
+    // API DE INDICADORES
     // --------------------------------------------------------
 
     if (
@@ -2627,7 +2645,6 @@ function inicializarPaginaKynence() {
             "[KYNENCE] Iniciando atualização da API..."
         );
 
-
         window.atualizarKynenceData();
 
     } else {
@@ -2637,6 +2654,7 @@ function inicializarPaginaKynence() {
         );
     }
 }
+
 
 
 // ============================================================

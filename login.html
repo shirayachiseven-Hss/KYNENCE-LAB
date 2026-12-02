@@ -151,54 +151,101 @@ button:disabled {
     <script src="dados/supabase.js"></script>
 
     <script>
-        document.getElementById("forgot-password").addEventListener("click", async (e) => {
-            e.preventDefault();
-            
-            const email = document.getElementById("email").value.trim();
-            
-            if (!email) {
-                message.textContent = "Introduz primeiro o teu e-mail.";
-                return;
-            }
-            
-            const { error } = await kynenceSupabase.auth.resetPasswordForEmail(email, {
-                redirectTo: "https://shirayachiseven-hss.github.io/KYNENCE-LAB/redefinir-senha.html"
-            });
-            
-            message.textContent = error ?
-                error.message :
-                "Enviámos um novo link de recuperação para o teu e-mail.";
-        });
-    
-        const form = document.getElementById("login-form");
         const message = document.getElementById("login-message");
+        const form = document.getElementById("login-form");
         const button = document.getElementById("login-btn");
-
+    
+        // =========================================
+        // RECUPERAÇÃO DE PALAVRA-PASSE
+        // =========================================
+    
+        document.getElementById("forgot-password")
+            .addEventListener("click", async (e) => {
+    
+                e.preventDefault();
+    
+                const email = document.getElementById("email")
+                    .value.trim();
+    
+                if (!email) {
+                    message.textContent =
+                        "Introduz primeiro o teu e-mail.";
+                    return;
+                }
+    
+                const { error } =
+                    await kynenceSupabase.auth.resetPasswordForEmail(
+                        email,
+                        {
+                            redirectTo:
+                            "https://shirayachiseven-hss.github.io/KYNENCE-LAB/redefinir-senha.html"
+                        }
+                    );
+    
+                message.textContent = error
+                    ? error.message
+                    : "Enviámos um novo link de recuperação para o teu e-mail.";
+            });
+    
+    
+        // =========================================
+        // AUTENTICAÇÃO
+        // =========================================
+    
         form.addEventListener("submit", async (event) => {
+    
             event.preventDefault();
-
+    
             button.disabled = true;
             message.textContent = "A autenticar...";
-
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value;
-
-            const { data, error } = await kynenceSupabase.auth.signInWithPassword({
-                email,
-                password
-            });
-
-            if (error) {
-                message.textContent = "Erro: " + error.message;
+    
+            const email = document.getElementById("email")
+                .value.trim();
+    
+            const password = document.getElementById("password")
+                .value;
+    
+            try {
+    
+                const { data, error } =
+                    await kynenceSupabase.auth.signInWithPassword({
+                        email,
+                        password
+                    });
+    
+                if (error) {
+                    message.textContent =
+                        "Erro: " + error.message;
+    
+                    button.disabled = false;
+                    return;
+                }
+    
+                if (!data.session || !data.user) {
+    
+                    message.textContent =
+                        "Autenticação concluída, mas a sessão não foi criada.";
+    
+                    button.disabled = false;
+                    return;
+                }
+    
+                message.textContent =
+                    "Login efetuado! A abrir painel administrativo...";
+    
+                // REDIRECIONAMENTO CORRETO
+                window.location.replace("admin/index.html");
+    
+            } catch (error) {
+    
+                console.error("[KYNENCE LOGIN]", error);
+    
+                message.textContent =
+                    "Erro de comunicação. Tenta novamente.";
+    
                 button.disabled = false;
-                return;
             }
-
-            message.textContent = "Login efetuado!";
-
-            setTimeout(() => {
-                window.location.href = "index.html";
-            }, 800);
+    
         });
     </script>
 
