@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Biblioteca multimédia do KYNENCE LAB.">
+    <title>Biblioteca | KYNENCE LAB</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            
+            <div class="brand-info">
+                <strong>KYNENCE</strong>
+                <span>LAB ADMIN</span>
+            </div>
+        </div>
+        
+        <div class="sidebar-label">PRINCIPAL</div>
+        
+        <nav class="admin-nav">
+            
+            <a href="index.html" class="nav-link active">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+            
+            <a href="artigos.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Artigos</span>
+            </a>
+            
+            <a href="editor.html" class="nav-link">
+                <span class="nav-icon">✎</span>
+                <span>Editor de conteúdo</span>
+            </a>
+            
+            <a href="categorias.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Categorias</span>
+            </a>
+            
+            <a href="comentarios.html" class="nav-link">
+                <span class="nav-icon">☷</span>
+                <span>Comentários</span>
+            </a>
+            
+            <a href="biblioteca.html" class="nav-link">
+                <span class="nav-icon">▧</span>
+                <span>Biblioteca</span>
+            </a>
+            
+        </nav>
+        
+        <div class="sidebar-bottom">
+            
+            <a href="../index.html" class="nav-link">
+                <span class="nav-icon">↗</span>
+                <span>Visitar website</span>
+            </a>
+            
+            <button class="nav-link logout-button" id="logout-btn">
+                <span class="nav-icon">⇥</span>
+                <span>Terminar sessão</span>
+            </button>
+            
+        </div>
+        
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Abrir menu">☰</button>
+
+            <div class="admin-user">
+                <span id="admin-name">Administrador</span>
+                <div id="admin-avatar" class="admin-avatar">A</div>
+            </div>
+        </header>
+
+        <section class="admin-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Biblioteca multimédia</h1>
+                    <p>Organiza e gere os recursos multimédia do KYNENCE LAB.</p>
+                </div>
+
+                <button id="upload-media-btn" class="btn-primary" disabled>
+                    + Adicionar ficheiro
+                </button>
+            </div>
+
+            <!-- ESTATÍSTICAS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total de ficheiros</span>
+                    <strong id="total-ficheiros">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Imagens</span>
+                    <strong id="total-imagens">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Outros ficheiros</span>
+                    <strong id="total-outros">0</strong>
+                </div>
+
+            </div>
+
+            <!-- BIBLIOTECA -->
+            <section class="admin-card library-panel">
+
+                <div class="library-toolbar">
+
+                    <input
+                        type="search"
+                        id="pesquisa-biblioteca"
+                        placeholder="Pesquisar ficheiros..."
+                    >
+
+                    <select id="filtro-biblioteca">
+                        <option value="todos">Todos os ficheiros</option>
+                        <option value="imagem">Imagens</option>
+                        <option value="outros">Outros ficheiros</option>
+                    </select>
+
+                </div>
+
+                <div id="biblioteca-message" role="status"></div>
+
+                <div id="lista-biblioteca">
+                    <div class="library-loading">
+                        A preparar biblioteca...
+                    </div>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../dados/supabase.js"></script>
+<script src="js/autenticacao.js"></script>
+<script src="js/biblioteca.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1F33">
+
+    <title>Editor de conteúdo | KYNENCE LAB</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/editor.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <div class="brand-info">
+                <strong>KYNENCE</strong>
+                <span>LAB ADMIN</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">PRINCIPAL</div>
+
+        <nav class="admin-nav">
+
+            <a href="index.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="artigos.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Artigos</span>
+            </a>
+
+            <a href="editor.html" class="nav-link active">
+                <span class="nav-icon">✎</span>
+                <span>Editor de conteúdo</span>
+            </a>
+
+            <a href="categorias.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Categorias</span>
+            </a>
+
+            <a href="comentarios.html" class="nav-link">
+                <span class="nav-icon">☷</span>
+                <span>Comentários</span>
+            </a>
+
+            <a href="biblioteca.html" class="nav-link">
+                <span class="nav-icon">▧</span>
+                <span>Biblioteca</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="../index.html" class="nav-link">
+                <span class="nav-icon">↗</span>
+                <span>Visitar website</span>
+            </a>
+
+            <button class="nav-link logout-button" id="logout-btn">
+                <span class="nav-icon">⇥</span>
+                <span>Terminar sessão</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Abrir menu">☰</button>
+
+            <div class="page-heading">
+                <h1>Editor de conteúdo</h1>
+                <p>Criação e publicação de artigos</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="admin-avatar" id="admin-avatar">K</div>
+
+                <div class="admin-identity">
+                    <strong id="admin-name">Administrador</strong>
+                    <span>Administrador</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="dashboard-content editor-content">
+
+            <div class="editor-intro">
+
+                <span class="eyebrow">CENTRO EDITORIAL</span>
+
+                <h2>Novo artigo</h2>
+
+                <p>
+                    Constrói artigos completos através de blocos
+                    editoriais organizados.
+                </p>
+
+            </div>
+
+            <form id="article-form">
+            
+                <div class="editor-layout">
+
+                    <!-- COLUNA PRINCIPAL -->
+
+                    <div class="editor-main">
+
+                        <!-- INFORMAÇÕES PRINCIPAIS -->
+
+                        <div class="editor-card">
+
+                            <div class="editor-card-heading">
+                                <h3>Informações do artigo</h3>
+                                <p>Identificação e apresentação</p>
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="titulo">Título do artigo</label>
+
+                                <input
+                                    type="text"
+                                    id="titulo"
+                                    name="titulo"
+                                    placeholder="Escreve o título do artigo"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="slug">Slug / URL</label>
+
+                                <input
+                                    type="text"
+                                    id="slug"
+                                    name="slug"
+                                    placeholder="exemplo-de-artigo"
+                                    required
+                                >
+
+                                <small>
+                                    Identificador utilizado no endereço
+                                    do artigo.
+                                </small>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="resumo">Resumo</label>
+
+                                <textarea
+                                    id="resumo"
+                                    name="resumo"
+                                    rows="4"
+                                    placeholder="Apresenta brevemente o artigo..."
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+                        <!-- EDITOR DE BLOCOS -->
+
+                        <div class="editor-card">
+
+                            <div class="editor-card-heading">
+
+                                <h3>Corpo do artigo</h3>
+
+                                <p>
+                                    Adiciona e organiza os elementos
+                                    do teu conteúdo.
+                                </p>
+
+                            </div>
+
+                            <div class="block-toolbar">
+
+                                <span>ADICIONAR BLOCO</span>
+
+                                <div class="block-toolbar-grid">
+
+                                    <button type="button"
+                                        class="block-add-button"
+                                        data-block="introducao">
+                                        + Introdução
+                                    </button>
+
+                                    <button type="button"
+                                        class="block-add-button"
+                                        data-block="titulo">
+                                        + Título
+                                    </button>
+
+                                    <button type="button"
+                                        class="block-add-button"
+                                        data-block="paragrafo">
+                                        + Parágrafo
+                                    </button>
+
+                                    <button type="button"
+                                        class="block-add-button"
+                                        data-block="destaque">
+                                        + Destaque
+                                    </button>
+
+                                    <button type="button"
+                                        class="block-add-button"
+                                        data-block="lista">
+                                        + Lista
+                                    </button>
+
+                                    <button type="button"
+                                        class="block-add-button"
+                                        data-block="citacao">
+                                        + Citação
+                                    </button>
+
+                                    <button type="button"
+                                        class="block-add-button"
+                                        data-block="tabela">
+                                        + Tabela
+                                    </button>
+
+                                    <button type="button"
+                                        class="block-add-button"
+                                        data-block="imagem">
+                                        + Imagem
+                                    </button>
+
+                                    <button type="button"
+                                        class="block-add-button"
+                                        data-block="conclusao">
+                                        + Conclusão
+                                    </button>
+
+                                    <button type="button"
+                                        class="block-add-button"
+                                        data-block="aviso">
+                                        + Aviso
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <div class="editor-blocks-heading">
+
+                                <h4>Estrutura do conteúdo</h4>
+
+                                <span id="block-count">0 blocos</span>
+
+                            </div>
+
+                            <div id="editor-blocks" class="editor-blocks">
+
+                                <div class="blocks-empty-state" id="blocks-empty">
+
+                                    <span class="empty-icon">✎</span>
+
+                                    <strong>O teu artigo começa aqui</strong>
+
+                                    <p>
+                                        Seleciona um dos blocos acima
+                                        para começar a construir o conteúdo.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- IMAGEM DE DESTAQUE -->
+
+                        <div class="editor-card">
+
+                            <div class="editor-card-heading">
+                                <h3>Imagem de destaque</h3>
+                                <p>Imagem principal do artigo</p>
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="imagem">Endereço da imagem</label>
+
+                                <input
+                                    type="url"
+                                    id="imagem"
+                                    name="imagem"
+                                    placeholder="https://exemplo.com/imagem.jpg"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- COLUNA LATERAL -->
+
+                    <div class="editor-sidebar">
+
+                        <!-- PUBLICAÇÃO -->
+
+                        <div class="editor-card">
+
+                            <div class="editor-card-heading">
+                                <h3>Publicação</h3>
+                                <p>Configura o artigo</p>
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="categoria">Categoria</label>
+
+                                <select
+                                    id="categoria"
+                                    name="categoria"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Seleciona uma categoria
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="estado">Estado</label>
+
+                                <select id="estado" name="estado">
+
+                                    <option value="rascunho">
+                                        Rascunho
+                                    </option>
+
+                                    <option value="publicado">
+                                        Publicado
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="editor-actions">
+
+                                <button
+                                    type="button"
+                                    class="editor-secondary-button"
+                                    id="save-draft">
+                                    Guardar rascunho
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    class="editor-primary-button"
+                                    id="publish-article">
+                                    Publicar artigo
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- METADADOS E SEO -->
+
+                        <div class="editor-card">
+
+                            <div class="editor-card-heading">
+                                <h3>Metadados e SEO</h3>
+                                <p>Informações adicionais do artigo</p>
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="autor-artigo">Autor</label>
+
+                                <input
+                                    type="text"
+                                    id="autor-artigo"
+                                    name="autor"
+                                    placeholder="A carregar perfil..."
+                                    readonly
+                                >
+
+                                <small>
+                                    O autor será associado automaticamente
+                                    à conta autenticada.
+                                </small>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="leitura">Tempo de leitura</label>
+
+                                <input
+                                    type="text"
+                                    id="leitura"
+                                    name="leitura"
+                                    placeholder="Ex.: 5 min"
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="tags">Tags</label>
+
+                                <textarea
+                                    id="tags"
+                                    name="tags"
+                                    rows="3"
+                                    placeholder="Economia, Angola, Finanças"
+                                ></textarea>
+
+                                <small>
+                                    Separa as tags por vírgulas.
+                                </small>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="seo_titulo">Título SEO</label>
+
+                                <input
+                                    type="text"
+                                    id="seo_titulo"
+                                    name="seo_titulo"
+                                    placeholder="Título para motores de pesquisa"
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="seo_descricao">Descrição SEO</label>
+
+                                <textarea
+                                    id="seo_descricao"
+                                    name="seo_descricao"
+                                    rows="4"
+                                    placeholder="Descrição apresentada nos resultados de pesquisa..."
+                                ></textarea>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="destaque">
+                                    <input
+                                        type="checkbox"
+                                        id="destaque"
+                                        name="destaque"
+                                    >
+                                    Artigo em destaque
+                                </label>
+
+                                <small>
+                                    Permite identificar o artigo como
+                                    conteúdo destacado.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+            <div id="admin-message" class="admin-message"></div>
+
+        </section>
+
+        <footer class="admin-footer">
+            <span>© 2026 KYNENCE LAB</span>
+            <span>Painel de administração</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../dados/supabase.js"></script>
+<script src="js/autenticacao.js"></script>
+<script src="js/editor.js"></script>
+
+</body>
+</html>

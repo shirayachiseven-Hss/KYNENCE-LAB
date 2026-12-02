@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1F33">
+
+    <title>Artigos | KYNENCE LAB</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">K</div>
+
+            <div class="brand-info">
+                <strong>KYNENCE</strong>
+                <span>LAB ADMIN</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">PRINCIPAL</div>
+
+        <nav class="admin-nav">
+
+            <a href="index.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="artigos.html" class="nav-link active">
+                <span class="nav-icon">▤</span>
+                <span>Artigos</span>
+            </a>
+
+            <a href="editor.html" class="nav-link">
+                <span class="nav-icon">✎</span>
+                <span>Editor de conteúdo</span>
+            </a>
+
+            <a href="categorias.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Categorias</span>
+            </a>
+
+            <a href="comentarios.html" class="nav-link">
+                <span class="nav-icon">☷</span>
+                <span>Comentários</span>
+            </a>
+
+            <a href="biblioteca.html" class="nav-link">
+                <span class="nav-icon">▧</span>
+                <span>Biblioteca</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="../index.html" class="nav-link">
+                <span class="nav-icon">↗</span>
+                <span>Visitar website</span>
+            </a>
+
+            <button class="nav-link logout-button" id="logout-btn">
+                <span class="nav-icon">⇥</span>
+                <span>Terminar sessão</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Abrir menu">☰</button>
+
+            <div class="page-heading">
+                <h1>Artigos</h1>
+                <p>Gestão dos conteúdos do KYNENCE LAB</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="admin-avatar" id="admin-avatar">K</div>
+
+                <div class="admin-identity">
+                    <strong id="admin-name">Administrador</strong>
+                    <span>Administrador</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="welcome-card">
+
+                <div>
+                    <span class="eyebrow">GESTÃO DE CONTEÚDOS</span>
+
+                    <h2>Os teus artigos.</h2>
+
+                    <p>
+                        Organiza, acompanha e gere todos os conteúdos
+                        publicados ou guardados como rascunho.
+                    </p>
+                </div>
+
+                <a href="editor.html" class="primary-button">
+                    + Novo artigo
+                </a>
+
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Todos os artigos</h2>
+                    <p>Conteúdos registados na plataforma</p>
+                </div>
+            </div>
+
+            <div class="table-card">
+
+                <div class="table-responsive">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ARTIGO</th>
+                                <th>CATEGORIA</th>
+                                <th>ESTADO</th>
+                                <th>DATA</th>
+                                <th>AÇÕES</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="articles-list">
+
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    A preparar lista de artigos...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div id="admin-message" class="admin-message"></div>
+
+        </section>
+
+        <footer class="admin-footer">
+            <span>© 2026 KYNENCE LAB</span>
+            <span>Painel de administração</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../dados/supabase.js"></script>
+<script src="js/autenticacao.js"></script>
+<script src="js/artigos.js"></script>
+
+</body>
+</html>

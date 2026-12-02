@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestão de Categorias | KYNENCE LAB</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            
+            <div class="brand-info">
+                <strong>KYNENCE</strong>
+                <span>LAB ADMIN</span>
+            </div>
+        </div>
+        
+        <div class="sidebar-label">PRINCIPAL</div>
+        
+        <nav class="admin-nav">
+            
+            <a href="index.html" class="nav-link active">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+            
+            <a href="artigos.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Artigos</span>
+            </a>
+            
+            <a href="editor.html" class="nav-link">
+                <span class="nav-icon">✎</span>
+                <span>Editor de conteúdo</span>
+            </a>
+            
+            <a href="categorias.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Categorias</span>
+            </a>
+            
+            <a href="comentarios.html" class="nav-link">
+                <span class="nav-icon">☷</span>
+                <span>Comentários</span>
+            </a>
+            
+            <a href="biblioteca.html" class="nav-link">
+                <span class="nav-icon">▧</span>
+                <span>Biblioteca</span>
+            </a>
+            
+        </nav>
+        
+        <div class="sidebar-bottom">
+            
+            <a href="../index.html" class="nav-link">
+                <span class="nav-icon">↗</span>
+                <span>Visitar website</span>
+            </a>
+            
+            <button class="nav-link logout-button" id="logout-btn">
+                <span class="nav-icon">⇥</span>
+                <span>Terminar sessão</span>
+            </button>
+            
+        </div>
+        
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button id="menu-toggle" class="menu-toggle">
+                ☰
+            </button>
+
+            <div class="admin-info">
+                <span id="admin-name">Administrador</span>
+                <img id="admin-avatar" src="" alt="Avatar">
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <!-- CABEÇALHO -->
+            <div class="page-heading">
+                <div>
+                    <h1>Categorias</h1>
+                    <p>Organize e gira as categorias dos artigos.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="nova-categoria-btn"
+                    class="btn-primary">
+                    + Nova categoria
+                </button>
+            </div>
+
+            <!-- ESTATÍSTICAS -->
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <h3>Total de categorias</h3>
+                    <p id="total-categorias">0</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3>Categorias utilizadas</h3>
+                    <p id="categorias-utilizadas">0</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3>Categorias vazias</h3>
+                    <p id="categorias-vazias">0</p>
+                </article>
+
+            </div>
+
+            <!-- PESQUISA -->
+            <section class="categories-panel">
+
+                <div class="categories-toolbar">
+
+                    <input
+                        type="search"
+                        id="pesquisa-categorias"
+                        placeholder="Pesquisar categorias..."
+                        aria-label="Pesquisar categorias">
+
+                </div>
+
+                <!-- MENSAGENS -->
+                <div
+                    id="categorias-message"
+                    class="admin-message"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+                <!-- LISTA -->
+                <div id="lista-categorias">
+
+                    <div class="categories-loading">
+                        A carregar categorias...
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <footer class="admin-footer">
+            <p>© 2026 KYNENCE LAB. Todos os direitos reservados.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- MODAL DE CATEGORIA -->
+<div
+    id="categoria-modal"
+    class="category-modal"
+    aria-hidden="true">
+
+    <div
+        class="category-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="categoria-modal-titulo">
+
+        <div class="category-modal-header">
+
+            <h2 id="categoria-modal-titulo">
+                Nova categoria
+            </h2>
+
+            <button
+                type="button"
+                id="fechar-modal-categoria"
+                aria-label="Fechar">
+                ×
+            </button>
+
+        </div>
+
+        <form id="categoria-form">
+
+            <input
+                type="hidden"
+                id="categoria-id">
+
+            <label for="categoria-nome">
+                Nome da categoria
+            </label>
+
+            <input
+                type="text"
+                id="categoria-nome"
+                maxlength="100"
+                required
+                placeholder="Ex.: Tecnologia">
+
+            <label for="categoria-slug">
+                Slug
+            </label>
+
+            <input
+                type="text"
+                id="categoria-slug"
+                maxlength="120"
+                required
+                placeholder="Ex.: tecnologia">
+
+            <label for="categoria-descricao">
+                Descrição
+            </label>
+
+            <textarea
+                id="categoria-descricao"
+                rows="4"
+                maxlength="500"
+                placeholder="Descreve brevemente esta categoria...">
+            </textarea>
+
+            <div class="category-modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelar-categoria-btn">
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    id="guardar-categoria-btn"
+                    class="btn-primary">
+                    Guardar categoria
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../dados/supabase.js"></script>
+<script src="js/autenticacao.js"></script>
+<script src="js/categorias.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestão de Comentários | KYNENCE LAB</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            
+            <div class="brand-info">
+                <strong>KYNENCE</strong>
+                <span>LAB ADMIN</span>
+            </div>
+        </div>
+        
+        <div class="sidebar-label">PRINCIPAL</div>
+        
+        <nav class="admin-nav">
+            
+            <a href="index.html" class="nav-link active">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+            
+            <a href="artigos.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Artigos</span>
+            </a>
+            
+            <a href="editor.html" class="nav-link">
+                <span class="nav-icon">✎</span>
+                <span>Editor de conteúdo</span>
+            </a>
+            
+            <a href="categorias.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Categorias</span>
+            </a>
+            
+            <a href="comentarios.html" class="nav-link">
+                <span class="nav-icon">☷</span>
+                <span>Comentários</span>
+            </a>
+            
+            <a href="biblioteca.html" class="nav-link">
+                <span class="nav-icon">▧</span>
+                <span>Biblioteca</span>
+            </a>
+            
+        </nav>
+        
+        <div class="sidebar-bottom">
+            
+            <a href="../index.html" class="nav-link">
+                <span class="nav-icon">↗</span>
+                <span>Visitar website</span>
+            </a>
+            
+            <button class="nav-link logout-button" id="logout-btn">
+                <span class="nav-icon">⇥</span>
+                <span>Terminar sessão</span>
+            </button>
+            
+        </div>
+        
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Abrir menu">☰</button>
+
+            <div class="admin-info">
+                <span id="admin-name">Administrador</span>
+                <img id="admin-avatar" src="" alt="Avatar">
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Comentários</h1>
+                    <p>Gere e modere os comentários dos artigos.</p>
+                </div>
+            </div>
+
+            <!-- ESTATÍSTICAS -->
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <h3>Total</h3>
+                    <p id="total-comentarios">0</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3>Pendentes</h3>
+                    <p id="comentarios-pendentes">0</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3>Aprovados</h3>
+                    <p id="comentarios-aprovados">0</p>
+                </article>
+
+            </div>
+
+            <!-- FILTROS -->
+            <section class="comments-panel">
+
+                <div class="comments-toolbar">
+
+                    <input
+                        type="search"
+                        id="pesquisa-comentarios"
+                        placeholder="Pesquisar comentários..."
+                    >
+
+                    <select id="filtro-comentarios">
+                        <option value="todos">Todos</option>
+                        <option value="pendentes">Pendentes</option>
+                        <option value="aprovados">Aprovados</option>
+                    </select>
+
+                </div>
+
+                <!-- MENSAGENS -->
+                <div id="comentarios-message"
+                     class="admin-message"
+                     role="status"
+                     aria-live="polite">
+                </div>
+
+                <!-- LISTA -->
+                <div id="lista-comentarios">
+
+                    <div class="comments-loading">
+                        A carregar comentários...
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <footer class="admin-footer">
+            <p>© 2026 KYNENCE LAB. Todos os direitos reservados.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../dados/supabase.js"></script>
+<script src="js/autenticacao.js"></script>
+<script src="js/comentarios.js"></script>
+
+</body>
+</html>
