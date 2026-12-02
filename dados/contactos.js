@@ -207,6 +207,13 @@
     async function enviarMensagem(event) {
 
         event.preventDefault();
+        
+        const honeypot = document.getElementById("website");
+        
+        if (honeypot && honeypot.value.trim() !== "") {
+            formulario.reset();
+            return;
+        }
 
         limparMensagem();
 
@@ -251,9 +258,12 @@
 
         try {
 
-            const { error } = await supabase
-                .from("contactos")
-                .insert(dados);
+            const { error } = await supabase.functions.invoke("contactos", {
+                body: {
+                    ...dados,
+                    website: document.getElementById("website")?.value || ""
+                }
+            });
 
 
             if (error) {
