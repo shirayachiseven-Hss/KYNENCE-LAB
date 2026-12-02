@@ -1,0 +1,508 @@
+
+/* =====================================================
+   KYNENCE LAB — EDITOR DE CONTEÚDO
+   Design System 1.1
+===================================================== */
+
+.editor-intro {
+    margin-bottom: 28px;
+}
+
+.editor-intro h2 {
+    font-size: 24px;
+    margin-top: 12px;
+    color: var(--navy);
+}
+
+.editor-intro p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   ESTRUTURA
+===================================== */
+
+.editor-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 22px;
+    align-items: start;
+}
+
+.editor-main,
+.editor-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.editor-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.editor-card-heading {
+    margin-bottom: 24px;
+}
+
+.editor-card-heading h3 {
+    font-size: 15px;
+    color: var(--navy);
+}
+
+.editor-card-heading p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+/* =====================================
+   CAMPOS
+===================================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: border .2s ease, box-shadow .2s ease;
+}
+
+.form-group textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, .09);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #A0A8B3;
+}
+
+.form-group small {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   BARRA DE BLOCOS
+===================================== */
+
+.block-toolbar {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 25px;
+}
+
+.block-toolbar > span {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 13px;
+}
+
+.block-toolbar-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.block-add-button {
+    min-width: 0;
+    padding: 11px 9px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.block-add-button:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: #F0FDFA;
+}
+
+.block-add-button:focus-visible {
+    outline: 3px solid rgba(15, 118, 110, .18);
+    border-color: var(--teal);
+}
+
+/* =====================================
+   CABEÇALHO DOS BLOCOS
+===================================== */
+
+.editor-blocks-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.editor-blocks-heading h4 {
+    color: var(--navy);
+    font-size: 12px;
+}
+
+.editor-blocks-heading span {
+    color: var(--muted);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* =====================================
+   ESTADO VAZIO
+===================================== */
+
+.blocks-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 38px 20px;
+    border: 1px dashed #CBD5E1;
+    border-radius: 10px;
+    background: #FAFBFC;
+    text-align: center;
+}
+
+.empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #E8F4F2;
+    color: var(--teal);
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.blocks-empty-state strong {
+    color: var(--navy);
+    font-size: 12px;
+}
+
+.blocks-empty-state p {
+    max-width: 260px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+/* =====================================
+   BLOCOS CRIADOS PELO JAVASCRIPT
+===================================== */
+
+.editor-block {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+
+.editor-block-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 15px;
+    background: #F8FAFC;
+    border-bottom: 1px solid var(--border);
+}
+
+.editor-block-title {
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.editor-block-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.editor-block-controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.editor-block-controls button:hover {
+    color: var(--teal);
+    border-color: var(--teal);
+}
+
+.editor-block-controls button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.editor-block-controls button.block-delete:hover {
+    color: #DC2626;
+    border-color: #DC2626;
+    background: #FEF2F2;
+}
+
+.editor-block-body {
+    padding: 16px;
+}
+
+.editor-block-body .form-group {
+    margin-bottom: 15px;
+}
+
+.editor-block-body .form-group:last-child {
+    margin-bottom: 0;
+}
+
+.editor-block-body textarea,
+.editor-block-body input {
+    width: 100%;
+    min-width: 0;
+}
+
+/* =====================================
+   LISTAS E TABELAS
+===================================== */
+
+.block-list-items {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.block-list-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.block-list-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.block-list-row button,
+.block-add-row {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: var(--navy);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.block-add-row {
+    margin-top: 10px;
+    color: var(--teal);
+    border-color: rgba(15, 118, 110, .3);
+}
+
+.block-list-row button:hover,
+.block-add-row:hover {
+    background: #F0FDFA;
+}
+
+.block-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.block-table-input {
+    min-width: 120px;
+}
+
+/* =====================================
+   PRÉ-VISUALIZAÇÃO DE IMAGEM
+===================================== */
+
+.block-image-preview {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 12px;
+    border: 1px solid var(--border);
+}
+
+/* =====================================
+   ACÇÕES DE PUBLICAÇÃO
+===================================== */
+
+.editor-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.editor-primary-button,
+.editor-secondary-button {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .2s ease;
+    cursor: pointer;
+}
+
+.editor-primary-button {
+    background: var(--teal);
+    color: white;
+    border: 1px solid var(--teal);
+}
+
+.editor-primary-button:hover {
+    background: #0B625C;
+}
+
+.editor-secondary-button {
+    background: white;
+    color: var(--navy);
+    border: 1px solid var(--border);
+}
+
+.editor-secondary-button:hover {
+    background: #F5F7FA;
+}
+
+.editor-primary-button:disabled,
+.editor-secondary-button:disabled,
+.block-add-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 900px) {
+
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .editor-sidebar {
+        order: -1;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .editor-card {
+        padding: 18px;
+    }
+
+    .editor-intro h2 {
+        font-size: 21px;
+    }
+
+    .block-toolbar {
+        padding: 12px;
+    }
+
+    .block-toolbar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .block-add-button {
+        font-size: 10px;
+        padding: 10px 7px;
+    }
+
+    .editor-block-body {
+        padding: 12px;
+    }
+
+    .editor-block-header {
+        padding: 11px;
+    }
+
+    .editor-block-controls {
+        gap: 3px;
+    }
+
+    .editor-block-controls button {
+        width: 26px;
+        height: 26px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .block-toolbar-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .editor-card {
+        padding: 14px;
+    }
+
+}

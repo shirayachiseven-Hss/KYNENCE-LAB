@@ -721,3 +721,546 @@ to {
 }
 
 }
+
+
+/* =========================================
+   KYNENCE LAB — GESTÃO DE COMENTÁRIOS
+========================================= */
+
+.comments-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.comments-toolbar {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.comments-toolbar input,
+.comments-toolbar select {
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.comments-toolbar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.comments-toolbar select {
+    min-width: 160px;
+}
+
+#lista-comentarios {
+    display: grid;
+    gap: 16px;
+}
+
+.comment-card {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.comment-author {
+    font-weight: 700;
+    color: var(--text);
+}
+
+.comment-date,
+.comment-article {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.comment-content {
+    color: var(--text);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    margin: 14px 0;
+}
+
+.comment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.comment-actions button {
+    border: none;
+    border-radius: 7px;
+    padding: 10px 15px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.comment-approve {
+    background: var(--teal);
+    color: #fff;
+}
+
+.comment-delete {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.comment-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.comment-status.pending {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.comment-status.approved {
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+.comments-loading,
+.comments-empty {
+    padding: 35px 15px;
+    text-align: center;
+    color: var(--muted);
+}
+
+@media (max-width: 600px) {
+
+    .comments-panel {
+        padding: 15px;
+    }
+
+    .comments-toolbar {
+        flex-direction: column;
+    }
+
+    .comments-toolbar select {
+        width: 100%;
+    }
+
+    .comment-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .comment-actions button {
+        flex: 1;
+    }
+
+}
+
+
+
+/* =========================================
+   KYNENCE LAB — GESTÃO DE CATEGORIAS
+========================================= */
+
+.categories-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.categories-toolbar {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.categories-toolbar input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+#lista-categorias {
+    display: grid;
+    gap: 14px;
+}
+
+.category-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+}
+
+.category-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.category-name {
+    color: var(--text);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.category-description {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.category-slug {
+    color: var(--teal);
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+}
+
+.category-usage {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #E0F2F1;
+    color: #115E59;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.category-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.category-actions button {
+    border: none;
+    border-radius: 7px;
+    padding: 9px 13px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.category-edit {
+    background: #DBEAFE;
+    color: #1E40AF;
+}
+
+.category-delete {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.categories-loading,
+.categories-empty {
+    padding: 35px 15px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* MODAL */
+
+.category-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(11, 31, 51, 0.65);
+}
+
+.category-modal.active {
+    display: flex;
+}
+
+.category-modal-content {
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 26px;
+    background: var(--surface);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.category-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.category-modal-header h2 {
+    color: var(--text);
+    font-size: 1.3rem;
+}
+
+.category-modal-header button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+#categoria-form {
+    display: grid;
+    gap: 12px;
+}
+
+#categoria-form label {
+    color: var(--text);
+    font-weight: 600;
+}
+
+#categoria-form input,
+#categoria-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+#categoria-form textarea {
+    resize: vertical;
+}
+
+.category-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.category-modal-actions button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#cancelar-categoria-btn {
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+
+    .categories-panel {
+        padding: 15px;
+    }
+
+    .category-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .category-actions {
+        width: 100%;
+    }
+
+    .category-actions button {
+        flex: 1;
+    }
+
+    .category-modal-content {
+        padding: 20px;
+    }
+
+}
+
+
+/* =========================================
+   KYNENCE LAB — BIBLIOTECA MULTIMÉDIA
+========================================= */
+
+.library-panel {
+    margin-top: 24px;
+}
+
+.library-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.library-toolbar input,
+.library-toolbar select {
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.library-toolbar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.library-toolbar select {
+    min-width: 190px;
+}
+
+.library-toolbar input:focus,
+.library-toolbar select:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+}
+
+#lista-biblioteca {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.library-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.library-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 155px;
+    overflow: hidden;
+    background: var(--background);
+}
+
+.library-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.library-file-icon {
+    font-size: 42px;
+    color: var(--muted);
+}
+
+.library-card-info {
+    padding: 14px;
+}
+
+.library-file-name {
+    display: block;
+    overflow: hidden;
+    margin-bottom: 7px;
+    color: var(--text);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.library-file-size,
+.library-file-date {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.library-card-actions {
+    display: flex;
+    gap: 8px;
+    padding: 0 14px 14px;
+}
+
+.library-card-actions button {
+    flex: 1;
+    min-height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.library-card-actions .library-delete {
+    color: #DC2626;
+}
+
+.library-loading,
+.library-empty {
+    grid-column: 1 / -1;
+    padding: 35px 15px;
+    color: var(--muted);
+    text-align: center;
+}
+
+#biblioteca-message {
+    margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+    .library-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .library-toolbar select {
+        width: 100%;
+    }
+
+    #lista-biblioteca {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .library-preview {
+        height: 120px;
+    }
+}
