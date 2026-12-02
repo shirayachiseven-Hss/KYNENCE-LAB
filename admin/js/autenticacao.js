@@ -112,13 +112,34 @@ KYNENCE LAB — AUTENTICAÇÃO ADMINISTRATIVA
   const menuButton = document.getElementById("menu-toggle");
   const sidebar = document.getElementById("sidebar");
   
-  if (menuButton && sidebar) {
-   
-   menuButton.addEventListener("click", function() {
-    sidebar.classList.toggle("sidebar-open");
-   });
-   
-  }
+  
+if (menuButton && sidebar) {
+
+    menuButton.addEventListener("click", function() {
+        sidebar.classList.toggle("sidebar-open");
+    });
+
+    document.addEventListener("click", function(event) {
+
+        const clicouNoMenu = sidebar.contains(event.target);
+        const clicouNoBotao = menuButton.contains(event.target);
+
+        if (!clicouNoMenu && !clicouNoBotao) {
+            sidebar.classList.remove("sidebar-open");
+        }
+
+    });
+
+    sidebar.querySelectorAll(".nav-link").forEach(link => {
+
+        link.addEventListener("click", function() {
+            sidebar.classList.remove("sidebar-open");
+        });
+
+    });
+
+}
+
   
  });
  

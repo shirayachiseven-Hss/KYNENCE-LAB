@@ -92,92 +92,122 @@
   }
  }
  
- async function carregarArtigosRecentes() {
-  
-  const tabela = document.getElementById("recent-articles");
-  
-  if (!tabela) return;
-  
-  try {
-   
-   const { data, error } = await supabase
-    .from("artigos")
-    .select("id, titulo, categoria_slug, publicado, created_at")
-    .order("created_at", { ascending: false })
-    .limit(5);
-   
-   if (error) throw error;
-   
-   tabela.replaceChildren();
-   
-   if (!data || data.length === 0) {
-    
-    const linha = document.createElement("tr");
-    const coluna = document.createElement("td");
-    
-    coluna.colSpan = 4;
-    coluna.className = "empty-state";
-    coluna.textContent = "Ainda não existem artigos registados.";
-    
-    linha.appendChild(coluna);
-    tabela.appendChild(linha);
-    
-    return;
-   }
-   
-   data.forEach(artigo => {
-    
-    const linha = document.createElement("tr");
-    
-    const titulo = document.createElement("td");
-    titulo.textContent = artigo.titulo || "Sem título";
-    
-    const categoria = document.createElement("td");
-    categoria.textContent = artigo.categoria_slug || "Sem categoria";
-    
-    const estado = document.createElement("td");
-    const etiqueta = document.createElement("span");
-    
-    etiqueta.className = artigo.publicado ?
-     "status-badge published" :
-     "status-badge draft";
-    
-    etiqueta.textContent = artigo.publicado ?
-     "Publicado" :
-     "Rascunho";
-    
-    estado.appendChild(etiqueta);
-    
-    const data = document.createElement("td");
-    
-    data.textContent = artigo.created_at ?
-     new Date(artigo.created_at).toLocaleDateString("pt-PT") :
-     "—";
-    
-    linha.append(titulo, categoria, estado, data);
-    
-    tabela.appendChild(linha);
-    
-   });
-   
-  } catch (error) {
-   
-   console.error("[KYNENCE ADMIN] Erro nos artigos:", error);
-   
-   tabela.replaceChildren();
-   
-   const linha = document.createElement("tr");
-   const coluna = document.createElement("td");
-   
-   coluna.colSpan = 4;
-   coluna.className = "empty-state";
-   coluna.textContent = "Erro ao carregar os artigos.";
-   
-   linha.appendChild(coluna);
-   tabela.appendChild(linha);
-   
-  }
- }
+
+async function carregarArtigosRecentes() {
+
+    const tabela = document.getElementById("recent-articles");
+
+    if (!tabela) return;
+
+    if (!supabase) {
+        tabela.textContent = "Não foi possível conectar ao Supabase.";
+        return;
+    }
+
+    try {
+
+        const { data, error } = await supabase
+            .from("artigos")
+            .select(`
+                id,
+                titulo,
+                publicado,
+                created_at,
+                data_publicacao,
+                categorias (
+                    nome
+                )
+            `)
+            .order("created_at", { ascending: false })
+            .limit(5);
+
+        if (error) throw error;
+
+        tabela.replaceChildren();
+
+        if (!data || data.length === 0) {
+
+            const linha = document.createElement("tr");
+            const coluna = document.createElement("td");
+
+            coluna.colSpan = 4;
+            coluna.className = "empty-state";
+            coluna.textContent = "Ainda não existem artigos registados.";
+
+            linha.appendChild(coluna);
+            tabela.appendChild(linha);
+
+            return;
+        }
+
+        data.forEach(artigo => {
+
+            const linha = document.createElement("tr");
+
+            const titulo = document.createElement("td");
+            titulo.textContent = artigo.titulo || "Sem título";
+
+            const categoria = document.createElement("td");
+
+            categoria.textContent =
+                artigo.categorias?.nome || "Sem categoria";
+
+            const estado = document.createElement("td");
+            const etiqueta = document.createElement("span");
+
+            etiqueta.className = artigo.publicado
+                ? "status-badge published"
+                : "status-badge draft";
+
+            etiqueta.textContent = artigo.publicado
+                ? "Publicado"
+                : "Rascunho";
+
+            estado.appendChild(etiqueta);
+
+            const colunaData = document.createElement("td");
+
+            const dataArtigo = artigo.publicado
+                ? artigo.data_publicacao || artigo.created_at
+                : artigo.created_at;
+
+            colunaData.textContent = dataArtigo
+                ? new Date(dataArtigo).toLocaleDateString("pt-PT")
+                : "—";
+
+            linha.append(
+                titulo,
+                categoria,
+                estado,
+                colunaData
+            );
+
+            tabela.appendChild(linha);
+
+        });
+
+    } catch (error) {
+
+        console.error(
+            "[KYNENCE ADMIN] Erro nos artigos:",
+            error
+        );
+
+        tabela.replaceChildren();
+
+        const linha = document.createElement("tr");
+        const coluna = document.createElement("td");
+
+        coluna.colSpan = 4;
+        coluna.className = "empty-state";
+        coluna.textContent = "Erro ao carregar os artigos.";
+
+        linha.appendChild(coluna);
+        tabela.appendChild(linha);
+
+    }
+}
+
  
  function aguardarAutenticacao() {
   
