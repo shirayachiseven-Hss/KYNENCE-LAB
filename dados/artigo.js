@@ -1175,39 +1175,51 @@ function renderizarArtigosRelacionados(
    21. INICIALIZAR ARTIGO
 ========================================================= */
 
-function iniciarArtigo() {
+
+
+async function iniciarArtigo() {
 
     console.log(
         "[KYNENCE] Inicializando artigo..."
     );
 
-
-    if (
-        !articlePage
-    ) {
+    if (!articlePage) {
 
         console.error(
             "[KYNENCE] #articlePage não encontrado."
         );
 
         return;
-
     }
 
+    // Aguarda a sincronização com o Supabase
+    if (window.KYNENCE_ARTIGOS_READY) {
 
-    const artigos =
-        obterCatalogoArtigos();
+        try {
 
+            await window.KYNENCE_ARTIGOS_READY;
+
+            console.log(
+                "[KYNENCE] Sincronização de artigos concluída."
+            );
+
+        } catch (error) {
+
+            console.error(
+                "[KYNENCE] Erro na sincronização:",
+                error
+            );
+        }
+    }
+
+    const artigos = obterCatalogoArtigos();
 
     console.log(
         "[KYNENCE] Artigos disponíveis:",
         artigos.length
     );
 
-
-    if (
-        artigos.length === 0
-    ) {
+    if (artigos.length === 0) {
 
         mostrarErroArtigo(
             "Artigo indisponível",
@@ -1215,9 +1227,7 @@ function iniciarArtigo() {
         );
 
         return;
-
     }
-
 
     if (!artigoId) {
 
@@ -1227,19 +1237,14 @@ function iniciarArtigo() {
         );
 
         return;
-
     }
-
 
     console.log(
         "[KYNENCE] ID solicitado:",
         artigoId
     );
 
-
-    const artigo =
-        encontrarArtigo();
-
+    const artigo = encontrarArtigo();
 
     if (!artigo) {
 
@@ -1249,13 +1254,9 @@ function iniciarArtigo() {
         );
 
         return;
-
     }
 
-
-    if (
-        artigo.publicado !== true
-    ) {
+    if (artigo.publicado !== true) {
 
         mostrarErroArtigo(
             "Artigo indisponível",
@@ -1263,36 +1264,25 @@ function iniciarArtigo() {
         );
 
         return;
-
     }
-
 
     console.log(
         "[KYNENCE] Artigo encontrado:",
         artigo
     );
 
+    atualizarMetadados(artigo);
 
-    atualizarMetadados(
-        artigo
-    );
+    renderizarConteudo(artigo);
 
-
-    renderizarConteudo(
-        artigo
-    );
-
-
-    renderizarArtigosRelacionados(
-        artigo
-    );
-
+    renderizarArtigosRelacionados(artigo);
 
     console.log(
         "[KYNENCE] Artigo inicializado com sucesso."
     );
-
 }
+
+
 
 
 /* =========================================================
