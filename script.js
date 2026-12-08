@@ -233,8 +233,10 @@ function escaparHTML(valor) {
 }
 
 
+
 // ============================================================
 // 4. CONSTRUIR URL DO ARTIGO
+// V2.1 — URL CENTRALIZADA
 // ============================================================
 
 function construirUrlArtigo(
@@ -247,11 +249,29 @@ function construirUrlArtigo(
     }
 
 
-    const id =
-        encodeURIComponent(
-            artigo.id || ""
-        );
+    /* --------------------------------------------------------
+       1. OBTER IDENTIFICADOR
+    -------------------------------------------------------- */
 
+    const id =
+        String(
+            artigo.id || ""
+        ).trim();
+
+    const slug =
+        String(
+            artigo.slug || ""
+        ).trim();
+
+
+    if (!id && !slug) {
+        return "#";
+    }
+
+
+    /* --------------------------------------------------------
+       2. OBTER CAMINHO
+    -------------------------------------------------------- */
 
     let caminho =
         String(
@@ -259,59 +279,175 @@ function construirUrlArtigo(
         ).trim();
 
 
-    if (!caminho) {
+    /* --------------------------------------------------------
+       3. TRATAR URL EXTERNA
+    -------------------------------------------------------- */
 
-        return `?id=${id}`;
-    }
-
-
-    // URLs externas ou absolutas
     if (
         /^https?:\/\//i.test(caminho) ||
         caminho.startsWith("//")
     ) {
 
-        return caminho.includes("?")
-            ? `${caminho}&id=${id}`
-            : `${caminho}?id=${id}`;
+        return caminho;
     }
 
 
-    // Normalizar barras iniciais
-    caminho =
-        caminho.replace(
-            /^\.?\//,
+    /* --------------------------------------------------------
+       4. NORMALIZAR CAMINHO
+    -------------------------------------------------------- */
+
+    // Remover parâmetros e fragmentos temporariamente.
+    const indiceQuery =
+        caminho.indexOf("?");
+
+    const indiceHash =
+        caminho.indexOf("#");
+
+    let fimCaminho =
+        caminho.length;
+
+    if (indiceQuery !== -1) {
+        fimCaminho = Math.min(
+            fimCaminho,
+            indiceQuery
+        );
+    }
+
+    if (indiceHash !== -1) {
+        fimCaminho = Math.min(
+            fimCaminho,
+            indiceHash
+        );
+    }
+
+    let caminhoBase =
+        caminho.substring(
+            0,
+            fimCaminho
+        );
+
+    const parametrosExistentes =
+        indiceQuery !== -1
+            ? caminho.substring(
+                indiceQuery + 1,
+                indiceHash !== -1 && indiceHash > indiceQuery
+                    ? indiceHash
+                    : caminho.length
+            )
+            : "";
+
+    const fragmento =
+        indiceHash !== -1
+            ? caminho.substring(indiceHash)
+            : "";
+
+
+    // Normalizar barras iniciais.
+    caminhoBase =
+        caminhoBase.replace(
+            /^\/+/,
+            ""
+        );
+
+    caminhoBase =
+        caminhoBase.replace(
+            /^\.\//,
             ""
         );
 
 
-    // Remover "artigos/" quando necessário
+    // Remover o prefixo da pasta de artigos.
     if (
-        caminho.startsWith("artigos/")
+        caminhoBase.startsWith("artigos/")
     ) {
 
-        caminho =
-            caminho.substring(
+        caminhoBase =
+            caminhoBase.substring(
                 "artigos/".length
             );
     }
 
 
-    // Página dentro da pasta /artigos/
-    if (contexto === "artigo") {
+    /* --------------------------------------------------------
+       5. DEFINIR CAMINHO PADRÃO
+    -------------------------------------------------------- */
 
-        return caminho.includes("?")
-            ? `${caminho}&id=${id}`
-            : `${caminho}?id=${id}`;
+    if (
+        !caminhoBase ||
+        caminhoBase === "#"
+    ) {
+
+        caminhoBase =
+            "artigo.html";
     }
 
 
-    // Home, pesquisa ou categorias
-    return caminho.includes("?")
-        ? `artigos/${caminho}&id=${id}`
-        : `artigos/${caminho}?id=${id}`;
-}
+    /* --------------------------------------------------------
+       6. DEFINIR CONTEXTO
+    -------------------------------------------------------- */
 
+    let destino;
+
+    if (contexto === "artigo") {
+
+        destino = caminhoBase;
+
+    } else {
+
+        destino =
+            `artigos/${caminhoBase}`;
+
+    }
+
+
+    /* --------------------------------------------------------
+       7. GERIR PARÂMETROS
+    -------------------------------------------------------- */
+
+    const parametros =
+        new URLSearchParams(
+            parametrosExistentes
+        );
+
+
+    // Eliminar identificadores antigos.
+    parametros.delete("id");
+    parametros.delete("slug");
+
+
+    // Prioridade: ID.
+    if (id) {
+
+        parametros.set(
+            "id",
+            id
+        );
+
+    } else {
+
+        parametros.set(
+            "slug",
+            slug
+        );
+
+    }
+
+
+    /* --------------------------------------------------------
+       8. CONSTRUIR URL FINAL
+    -------------------------------------------------------- */
+
+    const query =
+        parametros.toString();
+
+
+    return (
+        destino +
+        (query ? `?${query}` : "") +
+        fragmento
+    );
+
+}
 
 // ============================================================
 // 5. FORMATAÇÃO DE NÚMEROS

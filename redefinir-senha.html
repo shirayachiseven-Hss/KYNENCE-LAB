@@ -1,146 +1,179 @@
-<!DOCTYPE html>
-<html lang="pt">
+<!DOCTYPE html><html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redefinir senha | KYNENCE LAB</title>
-    
-    <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: linear-gradient(135deg, #0B1F33, #123B50);
-    font-family: Arial, sans-serif;
-    color: #17202A;
-}
-
-form {
-    width: 100%;
-    max-width: 420px;
-    padding: 38px 30px;
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 20px 50px rgba(0,0,0,.25);
-    animation: aparecer .6s ease;
-}
-
-h1 {
-    max-width: 420px;
-    color: white;
-    font-size: 25px;
-    text-align: center;
-    position: absolute;
-    top: 28%;
-    transform: translateY(-50%);
-}
-
-input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #E4E7EC;
-    border-radius: 9px;
-    outline: none;
-    font-size: 15px;
-}
-
-input:focus {
-    border-color: #0F766E;
-    box-shadow: 0 0 0 3px rgba(15,118,110,.12);
-}
-
-button {
-    width: 100%;
-    padding: 14px;
-    margin-top: 18px;
-    border: none;
-    border-radius: 9px;
-    background: #0F766E;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .3s;
-}
-
-button:hover {
-    background: #0B5D57;
-    transform: translateY(-2px);
-}
-
-#message {
-    margin-top: 15px;
-    text-align: center;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-@keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
+    <title>Redefinir palavra-passe | KYNENCE LAB</title><style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 
-@media(max-width: 480px) {
-    form {
-        padding: 30px 22px;
+    body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: linear-gradient(135deg, #0B1F33, #123B50);
+        font-family: Arial, sans-serif;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 420px;
+        padding: 35px 28px;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 20px 50px rgba(0,0,0,.25);
     }
 
     h1 {
-        font-size: 22px;
+        color: #0F766E;
+        text-align: center;
+        margin-bottom: 12px;
     }
-}
-</style>
-</head>
-<body>
 
-    <h1>Nova palavra-passe</h1>
+    p {
+        color: #667085;
+        text-align: center;
+        margin-bottom: 24px;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        margin-bottom: 15px;
+        border: 1px solid #E4E7EC;
+        border-radius: 9px;
+        font-size: 15px;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 9px;
+        background: #0F766E;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:disabled {
+        opacity: .6;
+    }
+
+    #message {
+        margin-top: 18px;
+        overflow-wrap: anywhere;
+    }
+</style>
+
+</head><body><main class="card">
+    <h1>KYNENCE LAB</h1>
+    <p>Define uma nova palavra-passe para a tua conta.</p>
 
     <form id="reset-form">
-        <input type="password" id="password"
-            placeholder="Nova palavra-passe" required minlength="8">
+        <input
+            type="password"
+            id="password"
+            placeholder="Nova palavra-passe"
+            minlength="8"
+            required
+        >
 
-        <button type="submit">Guardar palavra-passe</button>
-        <p id="message"></p>
+        <input
+            type="password"
+            id="confirm-password"
+            placeholder="Confirmar palavra-passe"
+            minlength="8"
+            required
+        >
+
+        <button type="submit" id="save-button" disabled>
+            A verificar acesso...
+        </button>
+
+        <p id="message">A validar o link de recuperação...</p>
     </form>
+</main>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="dados/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="dados/supabase.js"></script>
 
-    <script>
-        const form = document.getElementById("reset-form");
-        const message = document.getElementById("message");
+<script>
+    const form = document.getElementById("reset-form");
+    const message = document.getElementById("message");
+    const button = document.getElementById("save-button");
 
-        form.addEventListener("submit", async (e) => {
-            e.preventDefault();
+    let sessaoValida = false;
 
-            const password = document.getElementById("password").value;
+    async function verificarSessao() {
+        const { data, error } =
+            await kynenceSupabase.auth.getSession();
 
-            const { error } = await kynenceSupabase.auth.updateUser({
-                password: password
-            });
+        if (error || !data.session) {
+            message.textContent =
+                "Link inválido ou expirado. Solicita uma nova recuperação.";
+            return;
+        }
 
-            if (error) {
-                message.textContent = error.message;
-                return;
-            }
+        sessaoValida = true;
+        button.disabled = false;
+        button.textContent = "Guardar nova palavra-passe";
+        message.textContent = "Acesso validado. Podes definir a nova palavra-passe.";
+    }
 
-            message.textContent = "Palavra-passe atualizada com sucesso!";
+    kynenceSupabase.auth.onAuthStateChange((event, session) => {
+        if (event === "PASSWORD_RECOVERY" && session) {
+            sessaoValida = true;
+            button.disabled = false;
+            button.textContent = "Guardar nova palavra-passe";
+            message.textContent = "Acesso validado. Define a tua nova palavra-passe.";
+        }
+    });
+
+    verificarSessao();
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!sessaoValida) {
+            message.textContent = "Não existe uma sessão válida de recuperação.";
+            return;
+        }
+
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+            document.getElementById("confirm-password").value;
+
+        if (password !== confirmPassword) {
+            message.textContent = "As palavras-passe não coincidem.";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "A guardar...";
+
+        const { error } = await kynenceSupabase.auth.updateUser({
+            password
         });
-    </script>
+
+        if (error) {
+            message.textContent = error.message;
+            button.disabled = false;
+            button.textContent = "Guardar nova palavra-passe";
+            return;
+        }
+
+        message.textContent = "Palavra-passe atualizada com sucesso!";
+        button.textContent = "Concluído";
+
+        await kynenceSupabase.auth.signOut();
+    });
+</script>
 
 </body>
 </html>

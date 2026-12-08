@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Contacto — KYNENCE LAB</title>
@@ -16,6 +16,8 @@
     <meta name="author" content="KYNENCE LAB">
     <meta name="theme-color" content="#0B1F33">
 
+    <link rel="canonical" href="https://kynence-lab.netlify.app/contacto.html">
+
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="KYNENCE LAB">
     <meta property="og:title" content="Contacto — KYNENCE LAB">
@@ -23,6 +25,7 @@
         property="og:description"
         content="Entra em contacto com o KYNENCE LAB."
     >
+    <meta property="og:url" content="https://kynence-lab.netlify.app/contacto.html">
     <meta property="og:locale" content="pt_PT">
 
     <meta name="twitter:card" content="summary">
@@ -34,8 +37,8 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="contacto.css">
-
 </head>
+
 
 <body>
 
@@ -222,6 +225,17 @@
 
 
                     <form id="contactForm">
+                        
+                        <div class="contact-honeypot" aria-hidden="true">
+                            <label for="website">Não preencher</label>
+                            <input
+                                type="text"
+                                id="website"
+                                name="website"
+                                tabindex="-1"
+                                autocomplete="off"
+                            >
+                        </div>
 
                         <div class="contact-field">
 
