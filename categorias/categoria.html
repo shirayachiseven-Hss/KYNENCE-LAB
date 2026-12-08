@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt">
 
-<head>
 
+<head>
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Categoria — KYNENCE LAB</title>
 
     <meta
         name="description"
@@ -16,19 +15,39 @@
         content="Explore os artigos da KYNENCE LAB por categoria."
     >
 
-    <meta
-        name="theme-color"
-        content="#0B1F33"
-    >
-
-    <title>Categoria — KYNENCE LAB</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="author" content="KYNENCE LAB">
+    <meta name="theme-color" content="#0B1F33">
 
     <link
-        rel="stylesheet"
-        href="../style.css"
+        rel="canonical"
+        href="https://kynence-lab.netlify.app/categorias/categoria.html"
     >
 
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KYNENCE LAB">
+    <meta property="og:title" content="Categorias — KYNENCE LAB">
+    <meta
+        property="og:description"
+        content="Explore conteúdos sobre finanças, economia, investimentos e educação financeira."
+    >
+    <meta
+        property="og:url"
+        content="https://kynence-lab.netlify.app/categorias/categoria.html"
+    >
+    <meta property="og:locale" content="pt_PT">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Categorias — KYNENCE LAB">
+    <meta
+        name="twitter:description"
+        content="Explore os artigos por categoria no KYNENCE LAB."
+    >
+
+    <link rel="stylesheet" href="../style.css">
+
 </head>
+
 
 <body>
 
@@ -105,7 +124,7 @@
                 Educação
             </a>
 
-            <a href="../index.html#sobre">
+            <a href="../sobre.html">
                 Sobre
             </a>
 
@@ -261,18 +280,25 @@
      JAVASCRIPT
 ================================================== -->
 
-<!-- Catálogo de artigos -->
+<!-- Biblioteca Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Configuração Supabase -->
+<script src="../dados/supabase.js"></script>
+
+<!-- Catálogo estático de artigos -->
 <script src="../dados/artigos.js"></script>
 
 <!-- Catálogo de categorias -->
 <script src="../dados/categorias.js"></script>
 
-<!-- Sistema global: menu, ano, etc. -->
+<!-- API de artigos -->
+<script src="../dados/artigos-api.js"></script>
+
+<!-- Sistema global -->
 <script src="../script.js"></script>
 
 <!-- Sistema específico da categoria -->
 <script src="../dados/categoria.js"></script>
-
-
 </body>
 </html>
