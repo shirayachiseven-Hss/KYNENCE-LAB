@@ -26,12 +26,23 @@ exports.handler = async function () {
 
         const artigos = await resposta.json();
 
+        // Páginas institucionais, categorias e artigos estáticos
         const paginas = [
             "/",
             "/sobre.html",
             "/privacidade.html",
             "/termos.html",
-            "/contacto.html"
+            "/contacto.html",
+
+            // Categorias
+            "/categorias/categoria?categoria=financas",
+            "/categorias/categoria?categoria=economia",
+            "/categorias/categoria?categoria=investimentos",
+            "/categorias/categoria?categoria=educacao",
+
+            // Artigos estáticos
+            "/artigos/o-que-e-inflacao.html",
+            "/artigos/por-que-os-precos-sobem.html"
         ];
 
         const paginasXML = paginas.map(pagina => `
@@ -39,15 +50,20 @@ exports.handler = async function () {
         <loc>${SITE_URL}${pagina}</loc>
     </url>`).join("");
 
+        // Artigos publicados no Supabase
         const artigosXML = artigos.map(artigo => {
             const url = `${SITE_URL}/artigos/artigo.html?id=${encodeURIComponent(artigo.id)}`;
 
             const data = artigo.updated_at || artigo.data_publicacao;
 
+            const lastmod = data
+                ? `<lastmod>${new Date(data).toISOString()}</lastmod>`
+                : "";
+
             return `
     <url>
         <loc>${url}</loc>
-        ${data ? `<lastmod>${new Date(data).toISOString()}</lastmod>` : ""}
+        ${lastmod}
     </url>`;
         }).join("");
 
@@ -71,6 +87,9 @@ ${artigosXML}
 
         return {
             statusCode: 500,
+            headers: {
+                "Content-Type": "text/plain; charset=utf-8"
+            },
             body: "Erro ao gerar sitemap."
         };
     }
