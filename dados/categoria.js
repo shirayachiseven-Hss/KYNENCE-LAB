@@ -1,464 +1,371 @@
+
 /* =========================================================
    KYNENCE LAB
    SISTEMA DE CATEGORIAS
-   V2.2 — Navegação robusta para artigos
+   V2.5 — VERSÃO LIMPA E ESTÁVEL
+
+   Funcionalidades:
+   - Leitura da categoria pela URL
+   - Integração com o catálogo de artigos
+   - Sincronização com Supabase
+   - Compatibilidade com artigos estáticos e dinâmicos
+   - Filtro de artigos publicados
+   - Ordenação por data
+   - Construção de links
+   - Renderização de cartões
+   - Tratamento de erros
 
    Estrutura:
 
    /index.html
-   /artigo.html?id=inflacao
+   /artigos/artigo.html?id=UUID
+   /artigos/o-que-e-inflacao.html?id=inflacao
    /categorias/categoria.html?categoria=economia
 
    ========================================================= */
 
+(function () {
 
-/* =========================================================
-   1. LER A CATEGORIA DA URL
-========================================================= */
-
-const parametrosCategoria =
-    new URLSearchParams(window.location.search);
-
-const categoriaSlug =
-    (
-        parametrosCategoria.get("categoria") || ""
-    )
-    .trim()
-    .toLowerCase();
-
-
-/* =========================================================
-   2. ELEMENTOS DA PÁGINA
-========================================================= */
-
-const categoryTitle =
-    document.getElementById("categoryTitle");
-
-const categoryLabel =
-    document.getElementById("categoryLabel");
-
-const categoryDescription =
-    document.getElementById("categoryDescription");
-
-const categoryArticles =
-    document.getElementById("categoryArticles");
-
-const categoryMetaDescription =
-    document.getElementById("categoryMetaDescription");
-
-
-/* =========================================================
-   3. OBTER CATÁLOGO DE CATEGORIAS
-========================================================= */
-
-function obterCategorias() {
-
-    if (
-        Array.isArray(
-            window.KYNENCE_CATEGORIAS
-        )
-    ) {
-
-        return window.KYNENCE_CATEGORIAS;
-
-    }
-
-
-    if (
-        Array.isArray(
-            window.categorias
-        )
-    ) {
-
-        return window.categorias;
-
-    }
-
-
-    return [];
-
-}
-
-
-/* =========================================================
-   4. OBTER CATÁLOGO DE ARTIGOS
-========================================================= */
-
-function obterArtigos() {
-
-    if (
-        Array.isArray(
-            window.KYNENCE_ARTIGOS
-        )
-    ) {
-
-        return window.KYNENCE_ARTIGOS;
-
-    }
-
-
-    return [];
-
-}
-
-
-/* =========================================================
-   5. CONSTRUIR URL DO ARTIGO
-========================================================= */
-
-/*
-   IMPORTANTE:
-
-   categoria.html está dentro de:
-
-   /categorias/
-
-   enquanto artigo.html está na raiz:
-
-   /artigo.html
-
-   Portanto:
-
-   categorias/categoria.html
-          ↓
-       ../artigo.html
-          ↓
-   artigo.html?id=inflacao
-*/
-
-function construirUrlArtigoCategoria(artigo) {
-
-    if (
-        !artigo ||
-        !artigo.id
-    ) {
-
-        return "#";
-
-    }
-
-
-    const id =
-        encodeURIComponent(
-            String(artigo.id)
-        );
-
-
-    return `../artigo.html?id=${id}`;
-
-}
-
-
-/* =========================================================
-   6. NAVEGAR PARA O ARTIGO
-========================================================= */
-
-function abrirArtigoDaCategoria(artigo) {
-
-    const url =
-        construirUrlArtigoCategoria(
-            artigo
-        );
-
-
-    if (
-        !url ||
-        url === "#"
-    ) {
-
-        console.warn(
-            "[KYNENCE] Não foi possível construir o link do artigo."
-        );
-
-        return;
-
-    }
-
-
-    console.log(
-        "[KYNENCE] Abrindo artigo:",
-        url
-    );
-
-
-    /*
-       Navegação normal.
-    */
-
-    window.location.href =
-        url;
-
-}
-
-
-/* =========================================================
-   7. MOSTRAR ESTADO VAZIO
-========================================================= */
-
-function mostrarEstadoVazio() {
-
-    if (!categoryArticles) {
-
-        return;
-
-    }
-
-
-    categoryArticles.innerHTML = "";
-
-
-    const estado =
-        document.createElement("div");
-
-    estado.className =
-        "empty-state";
-
-
-    const titulo =
-        document.createElement("h3");
-
-    titulo.textContent =
-        "Ainda não existem artigos nesta categoria.";
-
-
-    const descricao =
-        document.createElement("p");
-
-    descricao.textContent =
-        "A KYNENCE LAB está preparando novos conteúdos.";
-
-
-    estado.appendChild(titulo);
-
-    estado.appendChild(descricao);
-
-
-    categoryArticles.appendChild(
-        estado
-    );
-
-}
-
-
-/* =========================================================
-   8. CRIAR CARTÃO DE ARTIGO
-========================================================= */
-
-function criarCartaoArtigo(artigo) {
-
-    const card =
-        document.createElement("article");
-
-    card.className =
-        "article-card";
-
+    "use strict";
 
     /* =====================================================
-       CATEGORIA
+       1. LER A CATEGORIA DA URL
     ===================================================== */
 
-    const categoria =
-        document.createElement("span");
+    const parametrosCategoria =
+        new URLSearchParams(window.location.search);
 
-    categoria.className =
-        "article-category";
-
-    categoria.textContent =
+    const categoriaSlug =
         (
-            artigo.categoria ||
-            "KYNENCE LAB"
-        ).toUpperCase();
+            parametrosCategoria.get("categoria") || ""
+        )
+        .trim()
+        .toLowerCase();
 
 
     /* =====================================================
-       TÍTULO
+       2. ELEMENTOS DA PÁGINA
     ===================================================== */
 
-    const titulo =
-        document.createElement("h3");
+    const categoryTitle =
+        document.getElementById("categoryTitle");
 
-    titulo.textContent =
-        artigo.titulo ||
-        "Artigo sem título";
+    const categoryLabel =
+        document.getElementById("categoryLabel");
+
+    const categoryDescription =
+        document.getElementById("categoryDescription");
+
+    const categoryArticles =
+        document.getElementById("categoryArticles");
+
+    const categoryMetaDescription =
+        document.getElementById("categoryMetaDescription");
 
 
     /* =====================================================
-       RESUMO
+       3. OBTER CATÁLOGO DE CATEGORIAS
     ===================================================== */
 
-    const resumo =
-        document.createElement("p");
+    function obterCategorias() {
 
-    resumo.textContent =
-        artigo.resumo ||
-        "";
+        if (
+            Array.isArray(window.KYNENCE_CATEGORIAS)
+        ) {
 
-
-    /* =====================================================
-       METADADOS
-    ===================================================== */
-
-    const meta =
-        document.createElement("div");
-
-    meta.className =
-        "article-card-meta";
-
-
-    const data =
-        artigo.data ||
-        "";
-
-
-    const leitura =
-        artigo.leitura ||
-        "";
-
-
-    if (
-        data &&
-        leitura
-    ) {
-
-        meta.textContent =
-            `${data} • ${leitura}`;
-
-    } else {
-
-        meta.textContent =
-            data ||
-            leitura;
-
-    }
-
-
-    /* =====================================================
-       LINK DO ARTIGO
-    ===================================================== */
-
-    const link =
-        document.createElement("a");
-
-    link.className =
-        "article-link";
-
-
-    const urlArtigo =
-        construirUrlArtigoCategoria(
-            artigo
-        );
-
-
-    link.href =
-        urlArtigo;
-
-
-    link.textContent =
-        "Ler artigo →";
-
-
-    /*
-       Acessibilidade.
-    */
-
-    link.setAttribute(
-        "aria-label",
-        `Ler artigo: ${artigo.titulo || "Artigo"}`
-    );
-
-
-    /*
-       Fallback de navegação.
-
-       Se algum comportamento externo impedir
-       a navegação normal do link, usamos
-       window.location.href.
-    */
-
-    link.addEventListener(
-        "click",
-        function (evento) {
-
-            /*
-               Não impedir o comportamento normal
-               do navegador.
-
-               Apenas registamos a navegação.
-            */
-
-            console.log(
-                "[KYNENCE] Clique no artigo:",
-                urlArtigo
-            );
+            return window.KYNENCE_CATEGORIAS;
 
         }
-    );
 
+        if (
+            Array.isArray(window.categorias)
+        ) {
 
-    /* =====================================================
-       MONTAR CARTÃO
-    ===================================================== */
+            return window.categorias;
 
-    card.appendChild(
-        categoria
-    );
+        }
 
-    card.appendChild(
-        titulo
-    );
-
-    card.appendChild(
-        resumo
-    );
-
-    card.appendChild(
-        meta
-    );
-
-    card.appendChild(
-        link
-    );
-
-
-    return card;
-
-}
-
-
-/* =========================================================
-   9. CARREGAR ARTIGOS DA CATEGORIA
-========================================================= */
-
-function carregarArtigosDaCategoria() {
-
-    if (!categoryArticles) {
-
-        console.warn(
-            "[KYNENCE] #categoryArticles não encontrado."
-        );
-
-        return;
+        return [];
 
     }
 
 
-    const artigos =
-        obterArtigos();
+    /* =====================================================
+       4. OBTER CATÁLOGO DE ARTIGOS
+    ===================================================== */
 
+    function obterArtigos() {
 
-    console.log(
-        "[KYNENCE] Total de artigos:",
-        artigos.length
-    );
+        if (
+            Array.isArray(window.KYNENCE_ARTIGOS)
+        ) {
+
+            return window.KYNENCE_ARTIGOS;
+
+        }
+
+        return [];
+
+    }
 
 
     /* =====================================================
-       FILTRAR ARTIGOS
+       5. CONSTRUIR URL DO ARTIGO
     ===================================================== */
 
-    const artigosDaCategoria =
-        artigos.filter(
-            function (artigo) {
+    function construirUrlArtigoCategoria(artigo) {
+
+        if (!artigo) {
+
+            return "#";
+
+        }
+
+        const id =
+            String(artigo.id || "").trim();
+
+        const slug =
+            String(artigo.slug || "").trim();
+
+        if (!id && !slug) {
+
+            return "#";
+
+        }
+
+        let caminho =
+            String(artigo.url || "").trim();
+
+        caminho =
+            caminho.replace(/^\.?\//, "");
+
+        if (!caminho || caminho === "#") {
+
+            caminho = "artigo.html";
+
+        }
+
+        if (caminho.startsWith("artigos/")) {
+
+            caminho =
+                caminho.substring("artigos/".length);
+
+        }
+
+        const destino =
+            `../artigos/${caminho}`;
+
+        const parametros =
+            new URLSearchParams();
+
+        if (id) {
+
+            parametros.set("id", id);
+
+        } else {
+
+            parametros.set("slug", slug);
+
+        }
+
+        return `${destino}?${parametros.toString()}`;
+
+    }
+
+
+    /* =====================================================
+       6. NAVEGAR PARA O ARTIGO
+    ===================================================== */
+
+    function abrirArtigoDaCategoria(artigo) {
+
+        const url =
+            construirUrlArtigoCategoria(artigo);
+
+        if (!url || url === "#") {
+
+            console.warn(
+                "[KYNENCE] Não foi possível construir o link do artigo."
+            );
+
+            return;
+
+        }
+
+        window.location.href = url;
+
+    }
+
+
+    /* =====================================================
+       7. MOSTRAR ESTADO VAZIO
+    ===================================================== */
+
+    function mostrarEstadoVazio() {
+
+        if (!categoryArticles) {
+
+            return;
+
+        }
+
+        categoryArticles.innerHTML = "";
+
+        const estado =
+            document.createElement("div");
+
+        estado.className = "empty-state";
+
+        const titulo =
+            document.createElement("h3");
+
+        titulo.textContent =
+            "Ainda não existem artigos nesta categoria.";
+
+        const descricao =
+            document.createElement("p");
+
+        descricao.textContent =
+            "A KYNENCE LAB está preparando novos conteúdos.";
+
+        estado.appendChild(titulo);
+
+        estado.appendChild(descricao);
+
+        categoryArticles.appendChild(estado);
+
+    }
+
+
+    /* =====================================================
+       8. CRIAR CARTÃO DE ARTIGO
+    ===================================================== */
+
+    function criarCartaoArtigo(artigo) {
+
+        const card =
+            document.createElement("article");
+
+        card.className = "article-card";
+
+
+        /* CATEGORIA */
+
+        const categoria =
+            document.createElement("span");
+
+        categoria.className = "article-category";
+
+        categoria.textContent =
+            (
+                artigo.categoria ||
+                "KYNENCE LAB"
+            ).toUpperCase();
+
+
+        /* TÍTULO */
+
+        const titulo =
+            document.createElement("h3");
+
+        titulo.textContent =
+            artigo.titulo ||
+            "Artigo sem título";
+
+
+        /* RESUMO */
+
+        const resumo =
+            document.createElement("p");
+
+        resumo.textContent =
+            artigo.resumo || "";
+
+
+        /* METADADOS */
+
+        const meta =
+            document.createElement("div");
+
+        meta.className = "article-card-meta";
+
+        const data =
+            artigo.data || "";
+
+        const leitura =
+            artigo.leitura || "";
+
+        if (data && leitura) {
+
+            meta.textContent =
+                `${data} • ${leitura}`;
+
+        } else {
+
+            meta.textContent =
+                data || leitura;
+
+        }
+
+
+        /* LINK */
+
+        const link =
+            document.createElement("a");
+
+        link.className = "article-link";
+
+        const urlArtigo =
+            construirUrlArtigoCategoria(artigo);
+
+        link.href = urlArtigo;
+
+        link.textContent = "Ler artigo →";
+
+        link.setAttribute(
+            "aria-label",
+            `Ler artigo: ${artigo.titulo || "Artigo"}`
+        );
+
+
+        /* MONTAR CARTÃO */
+
+        card.appendChild(categoria);
+
+        card.appendChild(titulo);
+
+        card.appendChild(resumo);
+
+        card.appendChild(meta);
+
+        card.appendChild(link);
+
+        return card;
+
+    }
+
+
+    /* =====================================================
+       9. CARREGAR ARTIGOS DA CATEGORIA
+    ===================================================== */
+
+    function carregarArtigosDaCategoria() {
+
+        if (!categoryArticles) {
+
+            console.warn(
+                "[KYNENCE] #categoryArticles não encontrado."
+            );
+
+            return;
+
+        }
+
+        const artigos =
+            obterArtigos();
+
+        const artigosDaCategoria =
+            artigos.filter(function (artigo) {
 
                 if (!artigo) {
 
@@ -466,500 +373,372 @@ function carregarArtigosDaCategoria() {
 
                 }
 
+                const publicado =
+                    artigo.publicado === true ||
+                    String(artigo.publicado)
+                        .trim()
+                        .toLowerCase() === "true";
 
-                /*
-                   Somente artigos publicados.
-                */
-
-                if (
-                    artigo.publicado !== true
-                ) {
+                if (!publicado) {
 
                     return false;
 
                 }
 
+                const slugArtigo =
+                    String(artigo.categoriaSlug || "")
+                        .trim()
+                        .toLowerCase();
 
-                /*
-                   Categoria correspondente.
-                */
+                return slugArtigo === categoriaSlug;
 
-                return (
-                    String(
-                        artigo.categoriaSlug || ""
-                    )
-                    .trim()
-                    .toLowerCase() ===
-                    categoriaSlug
-                );
-
-            }
-        );
+            });
 
 
-    /* =====================================================
-       ORDENAR
-    ===================================================== */
+        /* ORDENAR POR DATA */
 
-    artigosDaCategoria.sort(
-        function (a, b) {
+        artigosDaCategoria.sort(function (a, b) {
 
             const dataA =
                 a.dataISO
                     ? new Date(a.dataISO)
                     : new Date(0);
 
-
             const dataB =
                 b.dataISO
                     ? new Date(b.dataISO)
                     : new Date(0);
 
-
             return dataB - dataA;
 
+        });
+
+
+        /* LIMPAR CONTEÚDO */
+
+        categoryArticles.innerHTML = "";
+
+
+        /* ESTADO VAZIO */
+
+        if (artigosDaCategoria.length === 0) {
+
+            mostrarEstadoVazio();
+
+            return;
+
         }
-    );
 
 
-    console.log(
-        "[KYNENCE] Artigos encontrados na categoria:",
-        artigosDaCategoria.length
-    );
+        /* CRIAR CARTÕES */
 
-
-    /* =====================================================
-       LIMPAR
-    ===================================================== */
-
-    categoryArticles.innerHTML =
-        "";
-
-
-    /* =====================================================
-       ESTADO VAZIO
-    ===================================================== */
-
-    if (
-        artigosDaCategoria.length === 0
-    ) {
-
-        mostrarEstadoVazio();
-
-        return;
-
-    }
-
-
-    /* =====================================================
-       CRIAR CARTÕES
-    ===================================================== */
-
-    artigosDaCategoria.forEach(
-        function (artigo) {
+        artigosDaCategoria.forEach(function (artigo) {
 
             const card =
-                criarCartaoArtigo(
-                    artigo
-                );
+                criarCartaoArtigo(artigo);
+
+            categoryArticles.appendChild(card);
+
+        });
+
+        console.log(
+            "[KYNENCE] Artigos da categoria carregados:",
+            artigosDaCategoria.length
+        );
+
+    }
 
 
-            categoryArticles.appendChild(
-                card
-            );
+    /* =====================================================
+       10. MOSTRAR ERRO
+    ===================================================== */
+
+    function mostrarErro(mensagem) {
+
+        console.error(
+            "[KYNENCE] Erro:",
+            mensagem
+        );
+
+        if (categoryLabel) {
+
+            categoryLabel.textContent = "KYNENCE LAB";
 
         }
-    );
 
-}
+        if (categoryTitle) {
 
+            categoryTitle.textContent =
+                "Categoria não encontrada";
 
-/* =========================================================
-   10. MOSTRAR ERRO
-========================================================= */
+        }
 
-function mostrarErro(mensagem) {
+        if (categoryDescription) {
 
-    console.error(
-        "[KYNENCE] Erro:",
-        mensagem
-    );
+            categoryDescription.textContent = mensagem;
 
+        }
 
-    if (categoryLabel) {
+        if (categoryMetaDescription) {
 
-        categoryLabel.textContent =
-            "KYNENCE LAB";
+            categoryMetaDescription.content = mensagem;
 
-    }
+        }
 
+        if (!categoryArticles) {
 
-    if (categoryTitle) {
+            return;
 
-        categoryTitle.textContent =
-            "Categoria não encontrada";
+        }
 
-    }
-
-
-    if (categoryDescription) {
-
-        categoryDescription.textContent =
-            mensagem;
-
-    }
-
-
-    if (categoryMetaDescription) {
-
-        categoryMetaDescription.content =
-            mensagem;
-
-    }
-
-
-    if (categoryArticles) {
-
-        categoryArticles.innerHTML =
-            "";
-
+        categoryArticles.innerHTML = "";
 
         const estado =
             document.createElement("div");
 
-        estado.className =
-            "empty-state";
-
+        estado.className = "empty-state";
 
         const titulo =
             document.createElement("h3");
 
-        titulo.textContent =
-            "Ops!";
-
+        titulo.textContent = "Ops!";
 
         const descricao =
             document.createElement("p");
 
-        descricao.textContent =
-            mensagem;
-
+        descricao.textContent = mensagem;
 
         const link =
             document.createElement("a");
 
-        link.href =
-            "../index.html";
+        link.href = "../index.html";
 
-        link.className =
-            "article-link";
+        link.className = "article-link";
 
-        link.textContent =
-            "Voltar para a Home →";
+        link.textContent = "Voltar para a Home →";
 
+        estado.appendChild(titulo);
 
-        estado.appendChild(
-            titulo
-        );
+        estado.appendChild(descricao);
 
-        estado.appendChild(
-            descricao
-        );
+        estado.appendChild(link);
 
-        estado.appendChild(
-            link
-        );
-
-
-        categoryArticles.appendChild(
-            estado
-        );
-
-    }
-
-}
-
-
-/* =========================================================
-   11. INICIAR CATEGORIA
-========================================================= */
-
-function iniciarCategoria() {
-
-    console.log(
-        "[KYNENCE] Inicializando categoria..."
-    );
-
-
-    /* =====================================================
-       ELEMENTO PRINCIPAL
-    ===================================================== */
-
-    if (!categoryArticles) {
-
-        console.error(
-            "[KYNENCE] Elemento #categoryArticles não encontrado."
-        );
-
-        return;
+        categoryArticles.appendChild(estado);
 
     }
 
 
     /* =====================================================
-       CATEGORIAS
+       11. INICIAR CATEGORIA
     ===================================================== */
 
-    const categorias =
-        obterCategorias();
+    function iniciarCategoria() {
 
+        if (!categoryArticles) {
 
-    console.log(
-        "[KYNENCE] Total de categorias:",
-        categorias.length
-    );
+            console.error(
+                "[KYNENCE] Elemento #categoryArticles não encontrado."
+            );
 
+            return;
 
-    if (
-        categorias.length === 0
-    ) {
+        }
 
-        mostrarErro(
-            "O catálogo de categorias não foi carregado."
-        );
+        const categorias =
+            obterCategorias();
 
-        return;
+        if (categorias.length === 0) {
 
-    }
+            mostrarErro(
+                "O catálogo de categorias não foi carregado."
+            );
 
+            return;
 
-    /* =====================================================
-       ARTIGOS
-    ===================================================== */
+        }
 
-    const artigos =
-        obterArtigos();
+        if (!categoriaSlug) {
 
+            mostrarErro(
+                "Nenhuma categoria foi selecionada."
+            );
 
-    console.log(
-        "[KYNENCE] Total de artigos disponíveis:",
-        artigos.length
-    );
+            return;
 
+        }
 
-    /* =====================================================
-       SLUG
-    ===================================================== */
-
-    if (!categoriaSlug) {
-
-        mostrarErro(
-            "Nenhuma categoria foi selecionada."
-        );
-
-        return;
-
-    }
-
-
-    console.log(
-        "[KYNENCE] Categoria solicitada:",
-        categoriaSlug
-    );
-
-
-    /* =====================================================
-       ENCONTRAR CATEGORIA
-    ===================================================== */
-
-    const categoriaAtual =
-        categorias.find(
-            function (categoria) {
+        const categoriaAtual =
+            categorias.find(function (categoria) {
 
                 return (
                     categoria &&
-                    String(
-                        categoria.slug || ""
-                    )
-                    .trim()
-                    .toLowerCase() ===
-                    categoriaSlug
+                    String(categoria.slug || "")
+                        .trim()
+                        .toLowerCase() === categoriaSlug
                 );
 
+            });
+
+        if (!categoriaAtual) {
+
+            mostrarErro(
+                "A categoria que você procura não existe."
+            );
+
+            return;
+
+        }
+
+
+        /* TÍTULO DO DOCUMENTO */
+
+        document.title =
+            `${categoriaAtual.nome} — KYNENCE LAB`;
+
+
+        /* LABEL */
+
+        if (categoryLabel) {
+
+            categoryLabel.textContent =
+                String(
+                    categoriaAtual.nome || "CATEGORIA"
+                ).toUpperCase();
+
+        }
+
+
+        /* TÍTULO */
+
+        if (categoryTitle) {
+
+            categoryTitle.textContent =
+                categoriaAtual.nome || "Artigos";
+
+        }
+
+
+        /* DESCRIÇÃO */
+
+        if (categoryDescription) {
+
+            categoryDescription.textContent =
+                categoriaAtual.descricao ||
+                "Explore os conteúdos desta categoria.";
+
+        }
+
+
+        /* META DESCRIPTION */
+
+        if (categoryMetaDescription) {
+
+            categoryMetaDescription.content =
+                categoriaAtual.descricao ||
+                `Explore os artigos de ${categoriaAtual.nome} no KYNENCE LAB.`;
+
+        }
+
+
+        /* CARREGAR ARTIGOS */
+
+        carregarArtigosDaCategoria();
+
+        console.log(
+            "[KYNENCE] Categoria inicializada:",
+            categoriaSlug
+        );
+
+    }
+
+
+    /* =====================================================
+       12. INICIALIZAÇÃO E SINCRONIZAÇÃO
+    ===================================================== */
+
+    async function inicializarPaginaCategoria() {
+
+        if (window.__KYNENCE_CATEGORIA_INICIALIZADA) {
+
+            return;
+
+        }
+
+        window.__KYNENCE_CATEGORIA_INICIALIZADA = true;
+
+        try {
+
+            if (
+                window.KYNENCE_ARTIGOS_READY &&
+                typeof window.KYNENCE_ARTIGOS_READY.then === "function"
+            ) {
+
+                await window.KYNENCE_ARTIGOS_READY;
+
+            }
+
+            iniciarCategoria();
+
+        } catch (erro) {
+
+            console.error(
+                "[KYNENCE] Erro na sincronização dos artigos:",
+                erro
+            );
+
+            iniciarCategoria();
+
+        }
+
+    }
+
+
+    /* =====================================================
+       13. DOM READY
+    ===================================================== */
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            inicializarPaginaCategoria,
+            {
+                once: true
             }
         );
 
+    } else {
 
-    if (!categoriaAtual) {
-
-        mostrarErro(
-            "A categoria que você procura não existe."
-        );
-
-        return;
+        inicializarPaginaCategoria();
 
     }
+
+
+    /* =====================================================
+       14. EXPORTAÇÕES
+    ===================================================== */
+
+    window.obterCategorias =
+        obterCategorias;
+
+    window.obterArtigosCategoria =
+        obterArtigos;
+
+    window.carregarArtigosDaCategoria =
+        carregarArtigosDaCategoria;
+
+    window.iniciarCategoria =
+        iniciarCategoria;
+
+    window.construirUrlArtigoCategoria =
+        construirUrlArtigoCategoria;
+
+    window.abrirArtigoDaCategoria =
+        abrirArtigoDaCategoria;
 
 
     console.log(
-        "[KYNENCE] Categoria encontrada:",
-        categoriaAtual
+        "[KYNENCE] Sistema de categorias carregado."
     );
 
-
-    /* =====================================================
-       TÍTULO DO DOCUMENTO
-    ===================================================== */
-
-    document.title =
-        `${categoriaAtual.nome} — KYNENCE LAB`;
-
-
-    /* =====================================================
-       LABEL
-    ===================================================== */
-
-    if (categoryLabel) {
-
-        categoryLabel.textContent =
-            String(
-                categoriaAtual.nome ||
-                "CATEGORIA"
-            ).toUpperCase();
-
-    }
-
-
-    /* =====================================================
-       TÍTULO
-    ===================================================== */
-
-    if (categoryTitle) {
-
-        categoryTitle.textContent =
-            categoriaAtual.nome ||
-            "Artigos";
-
-    }
-
-
-    /* =====================================================
-       DESCRIÇÃO
-    ===================================================== */
-
-    if (categoryDescription) {
-
-        categoryDescription.textContent =
-            categoriaAtual.descricao ||
-            "Explore os conteúdos desta categoria.";
-
-    }
-
-
-    /* =====================================================
-       META DESCRIPTION
-    ===================================================== */
-
-    if (
-        categoryMetaDescription
-    ) {
-
-        categoryMetaDescription.content =
-            categoriaAtual.descricao ||
-            `Explore os artigos de ${categoriaAtual.nome} no KYNENCE LAB.`;
-
-    }
-
-
-    /* =====================================================
-       CARREGAR ARTIGOS
-    ===================================================== */
-
-    carregarArtigosDaCategoria();
-
-
-    console.log(
-        "[KYNENCE] Categoria inicializada com sucesso."
-    );
-
-}
-
-
-/* =========================================================
-   12. INICIALIZAÇÃO ROBUSTA
-========================================================= */
-
-function inicializarPaginaCategoria() {
-
-    if (
-        window.__KYNENCE_CATEGORIA_INICIALIZADA
-    ) {
-
-        return;
-
-    }
-
-
-    window.__KYNENCE_CATEGORIA_INICIALIZADA =
-        true;
-
-
-    iniciarCategoria();
-
-}
-
-
-/* =========================================================
-   13. DOM READY
-========================================================= */
-
-if (
-    document.readyState === "loading"
-) {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        inicializarPaginaCategoria,
-        {
-            once: true
-        }
-    );
-
-} else {
-
-    inicializarPaginaCategoria();
-
-}
-
-
-/* =========================================================
-   14. EXPORTAÇÕES
-========================================================= */
-
-window.obterCategorias =
-    obterCategorias;
-
-
-window.obterArtigosCategoria =
-    obterArtigos;
-
-
-window.carregarArtigosDaCategoria =
-    carregarArtigosDaCategoria;
-
-
-window.iniciarCategoria =
-    iniciarCategoria;
-
-
-window.construirUrlArtigoCategoria =
-    construirUrlArtigoCategoria;
-
-
-window.abrirArtigoDaCategoria =
-    abrirArtigoDaCategoria;
-
-
-/* =========================================================
-   FIM — SISTEMA DE CATEGORIAS V2.2
-========================================================= */
+})();

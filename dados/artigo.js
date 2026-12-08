@@ -68,7 +68,7 @@ const relatedArticles =
 
 
 /* =========================================================
-   2. LER ID DO ARTIGO
+   2. LER IDENTIFICADORES DO ARTIGO
 ========================================================= */
 
 const parametrosArtigo =
@@ -83,7 +83,12 @@ const artigoId =
     .trim()
     .toLowerCase();
 
-
+const artigoSlug =
+    (
+        parametrosArtigo.get("slug") || ""
+    )
+    .trim()
+    .toLowerCase();
 /* =========================================================
    3. OBTENER CATÁLOGO
 ========================================================= */
@@ -110,36 +115,58 @@ function obterCatalogoArtigos() {
 ========================================================= */
 
 function encontrarArtigo() {
-
+    
     const artigos =
         obterCatalogoArtigos();
-
-
-    return artigos.find(
-        function (artigo) {
-
-            if (!artigo) {
-
-                return false;
-
-            }
-
-
-            return (
-                String(
-                    artigo.id || ""
-                )
-                .trim()
-                .toLowerCase() ===
-                artigoId
-            );
-
+    
+    
+    // Primeiro tenta localizar pelo ID.
+    if (artigoId) {
+        
+        const encontradoPorId =
+            artigos.find(function(artigo) {
+                
+                return (
+                    artigo &&
+                    String(artigo.id || "")
+                    .trim()
+                    .toLowerCase() === artigoId
+                );
+                
+            });
+        
+        
+        if (encontradoPorId) {
+            return encontradoPorId;
         }
-    );
-
+        
+    }
+    
+    
+    // Se não encontrou pelo ID, tenta pelo slug.
+    if (artigoSlug || artigoId) {
+        
+        const slugPesquisa =
+            artigoSlug || artigoId;
+        
+        
+        return artigos.find(function(artigo) {
+            
+            return (
+                artigo &&
+                String(artigo.slug || "")
+                .trim()
+                .toLowerCase() === slugPesquisa
+            );
+            
+        });
+        
+    }
+    
+    
+    return null;
+    
 }
-
-
 /* =========================================================
    5. MOSTRAR ERRO
 ========================================================= */
@@ -181,7 +208,7 @@ function mostrarErroArtigo(
         document.createElement("a");
 
     link.href =
-        "index.html";
+        "../index.html";
 
     link.className =
         "article-link";
@@ -213,114 +240,261 @@ function mostrarErroArtigo(
 
 
 /* =========================================================
+   KYNENCE LAB
+   MOTOR SEO V1.1 — CORRIGIDO
+========================================================= */
+
+function definirMetaSEO(atributo, nome, valor) {
+
+    if (!valor) return;
+
+    let elemento = document.querySelector(
+        `meta[${atributo}="${nome}"]`
+    );
+
+    if (!elemento) {
+        elemento = document.createElement("meta");
+        elemento.setAttribute(atributo, nome);
+        document.head.appendChild(elemento);
+    }
+
+    elemento.setAttribute("content", valor);
+}
+
+
+function definirLinkSEO(rel, href) {
+
+    let elemento = document.querySelector(
+        `link[rel="${rel}"]`
+    );
+
+    if (!elemento) {
+        elemento = document.createElement("link");
+        elemento.rel = rel;
+        document.head.appendChild(elemento);
+    }
+
+    elemento.href = href;
+}
+
+
+function atualizarSEOArtigo(artigo) {
+
+    if (!artigo) return;
+
+    const siteUrl = "https://kynence-lab.netlify.app/";
+
+    const tituloBase =
+        artigo.seoTitulo ||
+        artigo.titulo ||
+        "Artigo";
+
+    const tituloSEO =
+        tituloBase.includes("KYNENCE LAB")
+            ? tituloBase
+            : `${tituloBase} | KYNENCE LAB`;
+
+    const descricaoSEO = (
+        artigo.seoDescricao ||
+        artigo.resumo ||
+        "Artigo de educação financeira e economia."
+    ).trim().slice(0, 160);
+
+    document.title = tituloSEO;
+
+    // URL canónica
+    const urlCanonica = new URL(
+        "artigos/artigo.html",
+        siteUrl
+    );
+
+    if (artigo.id) {
+        urlCanonica.searchParams.set("id", artigo.id);
+    } else if (artigo.slug) {
+        urlCanonica.searchParams.set("slug", artigo.slug);
+    }
+
+    const urlFinal = urlCanonica.href;
+
+    definirLinkSEO("canonical", urlFinal);
+
+    // Imagem
+    let imagemSEO = "";
+
+    if (artigo.imagem) {
+        try {
+            imagemSEO = new URL(
+                artigo.imagem,
+                siteUrl
+            ).href;
+        } catch (erro) {
+            console.warn(
+                "[KYNENCE SEO] Imagem inválida:",
+                artigo.imagem
+            );
+        }
+    }
+
+    // Atualizar diretamente a meta description
+    let metaDescricao = document.querySelector(
+        'meta[name="description"]'
+    );
+    
+    if (!metaDescricao) {
+        metaDescricao = document.createElement("meta");
+        metaDescricao.name = "description";
+        document.head.appendChild(metaDescricao);
+    }
+    
+    metaDescricao.setAttribute(
+        "content",
+        descricaoSEO
+    );
+    
+
+    // Open Graph
+    definirMetaSEO("property", "og:type", "article");
+    definirMetaSEO("property", "og:site_name", "KYNENCE LAB");
+    definirMetaSEO("property", "og:title", tituloSEO);
+    definirMetaSEO("property", "og:description", descricaoSEO);
+    definirMetaSEO("property", "og:url", urlFinal);
+    definirMetaSEO("property", "og:locale", "pt_AO");
+
+    if (imagemSEO) {
+        definirMetaSEO("property", "og:image", imagemSEO);
+    }
+
+    // Twitter Cards
+    definirMetaSEO(
+        "name",
+        "twitter:card",
+        imagemSEO ? "summary_large_image" : "summary"
+    );
+
+    definirMetaSEO("name", "twitter:title", tituloSEO);
+    definirMetaSEO("name", "twitter:description", descricaoSEO);
+
+    if (imagemSEO) {
+        definirMetaSEO("name", "twitter:image", imagemSEO);
+    }
+
+    // Dados estruturados
+    const schemaDados = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": tituloBase,
+        "description": descricaoSEO,
+
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": urlFinal
+        },
+
+        "author": {
+            "@type": "Person",
+            "name": artigo.autor || "KYNENCE LAB"
+        },
+
+        "publisher": {
+            "@type": "Organization",
+            "name": "KYNENCE LAB",
+            "url": siteUrl
+        },
+
+        "inLanguage": "pt-AO",
+
+        "articleSection":
+            artigo.categoria || "Educação Financeira"
+    };
+
+    if (artigo.dataISO) {
+        schemaDados.datePublished = artigo.dataISO;
+    }
+
+    if (artigo.dataAtualizacaoISO) {
+        schemaDados.dateModified = artigo.dataAtualizacaoISO;
+    }
+
+    if (imagemSEO) {
+        schemaDados.image = [imagemSEO];
+    }
+
+    let schema = document.getElementById(
+        "kynenceArticleSchema"
+    );
+
+    if (!schema) {
+        schema = document.createElement("script");
+        schema.id = "kynenceArticleSchema";
+        schema.type = "application/ld+json";
+        document.head.appendChild(schema);
+    }
+
+    schema.textContent = JSON.stringify(schemaDados);
+
+    console.log(
+        "[KYNENCE SEO V1.1] Metadados atualizados:",
+        urlFinal
+    );
+}
+
+/* =========================================================
    6. ATUALIZAR METADADOS
 ========================================================= */
 
-function atualizarMetadados(
-    artigo
-) {
 
-    document.title =
-        artigo.seoTitulo ||
-        artigo.titulo ||
-        "Artigo — KYNENCE LAB";
+function atualizarMetadados(artigo) {
 
+    // Atualizar SEO
+    atualizarSEOArtigo(artigo);
 
-    const metaDescription =
-        document.querySelector(
-            'meta[name="description"]'
-        );
-
-
-    if (
-        metaDescription
-    ) {
-
-        metaDescription.content =
-            artigo.seoDescricao ||
-            artigo.resumo ||
-            "";
-
-    }
-
-
+    // Categoria
     if (articleCategory) {
-
         articleCategory.textContent =
-            (
-                artigo.categoria ||
-                "KYNENCE LAB"
-            ).toUpperCase();
-
+            (artigo.categoria || "KYNENCE LAB").toUpperCase();
     }
 
-
+    // Título visível
     if (articleTitle) {
-
         articleTitle.textContent =
-            artigo.titulo ||
-            "Artigo sem título";
-
+            artigo.titulo || "Artigo sem título";
     }
 
-
+    // Resumo
     if (articleSummary) {
-
         articleSummary.textContent =
-            artigo.resumo ||
-            "";
-
+            artigo.resumo || "";
     }
 
-
+    // Autor
     if (articleAuthor) {
-
         articleAuthor.textContent =
-            artigo.autor ||
-            "KYNENCE LAB";
-
+            artigo.autor || "KYNENCE LAB";
     }
 
-
+    // Data
     if (articleDate) {
-
         articleDate.textContent =
-            artigo.data ||
-            "";
-
+            artigo.data || "";
     }
 
-
+    // Tempo de leitura
     if (articleReadingTime) {
-
         articleReadingTime.textContent =
             artigo.tempoLeitura ||
             artigo.leitura ||
             "";
-
     }
 
-
+    // Última atualização
     if (articleUpdated) {
 
-        if (
+        articleUpdated.textContent =
             artigo.dataAtualizacao
-        ) {
-
-            articleUpdated.textContent =
-                `Atualizado em ${artigo.dataAtualizacao}`;
-
-        } else {
-
-            articleUpdated.textContent =
-                "";
-
-        }
-
+                ? `Atualizado em ${artigo.dataAtualizacao}`
+                : "";
     }
-
 }
-
 
 /* =========================================================
    7. CRIAR ELEMENTO DE TEXTO
@@ -1135,10 +1309,21 @@ function renderizarArtigosRelacionados(
             link.className =
                 "article-link";
 
-            link.href =
-                `artigo.html?id=${encodeURIComponent(
-                    item.id
-                )}`;
+            if (item.id) {
+                
+                link.href =
+                    `artigo.html?id=${encodeURIComponent(
+                        item.id
+                    )}`;
+                
+            } else {
+                
+                link.href =
+                    `artigo.html?slug=${encodeURIComponent(
+                        item.slug
+                    )}`;
+                
+            }
 
             link.textContent =
                 "Ler artigo →";
@@ -1173,117 +1358,297 @@ function renderizarArtigosRelacionados(
 
 /* =========================================================
    21. INICIALIZAR ARTIGO
+   V1.2 — INICIALIZAÇÃO ROBUSTA
+
+   - Aguarda a sincronização com Supabase
+   - Lê novamente os parâmetros da URL
+   - Procura por ID ou slug
+   - Confirma a publicação
+   - Renderiza metadados e conteúdo
+   - Regista cada etapa para diagnóstico
 ========================================================= */
-
-
 
 async function iniciarArtigo() {
 
     console.log(
-        "[KYNENCE] Inicializando artigo..."
+        "[KYNENCE ARTIGO V1.2] Inicializando..."
     );
 
-    if (!articlePage) {
+    try {
 
-        console.error(
-            "[KYNENCE] #articlePage não encontrado."
+        /* -----------------------------------------
+           1. VERIFICAR ELEMENTO PRINCIPAL
+        ----------------------------------------- */
+
+        if (!articlePage) {
+
+            console.error(
+                "[KYNENCE ARTIGO] #articlePage não encontrado."
+            );
+
+            return;
+        }
+
+
+        /* -----------------------------------------
+           2. LER IDENTIFICADORES ATUAIS
+        ----------------------------------------- */
+
+        const parametros =
+            new URLSearchParams(
+                window.location.search
+            );
+
+        const idSolicitado =
+            (
+                parametros.get("id") || ""
+            )
+            .trim()
+            .toLowerCase();
+
+        const slugSolicitado =
+            (
+                parametros.get("slug") || ""
+            )
+            .trim()
+            .toLowerCase();
+
+        const identificador =
+            idSolicitado || slugSolicitado;
+
+
+        console.log(
+            "[KYNENCE ARTIGO] ID:",
+            idSolicitado
         );
 
-        return;
-    }
+        console.log(
+            "[KYNENCE ARTIGO] Slug:",
+            slugSolicitado
+        );
 
-    // Aguarda a sincronização com o Supabase
-    if (window.KYNENCE_ARTIGOS_READY) {
 
-        try {
+        /* -----------------------------------------
+           3. VALIDAR IDENTIFICADOR
+        ----------------------------------------- */
+
+        if (!identificador) {
+
+            mostrarErroArtigo(
+                "Artigo não encontrado",
+                "Nenhum artigo foi selecionado."
+            );
+
+            return;
+        }
+
+
+        /* -----------------------------------------
+           4. AGUARDAR SUPABASE
+        ----------------------------------------- */
+
+        if (window.KYNENCE_ARTIGOS_READY) {
+
+            console.log(
+                "[KYNENCE ARTIGO] Aguardando catálogo..."
+            );
 
             await window.KYNENCE_ARTIGOS_READY;
 
             console.log(
-                "[KYNENCE] Sincronização de artigos concluída."
+                "[KYNENCE ARTIGO] Catálogo sincronizado."
             );
 
-        } catch (error) {
+        }
+
+
+        /* -----------------------------------------
+           5. OBTER CATÁLOGO ATUALIZADO
+        ----------------------------------------- */
+
+        const artigos =
+            obterCatalogoArtigos();
+
+        console.log(
+            "[KYNENCE ARTIGO] Total de artigos:",
+            artigos.length
+        );
+
+
+        if (!artigos.length) {
+
+            mostrarErroArtigo(
+                "Artigo indisponível",
+                "O catálogo de artigos não foi carregado."
+            );
+
+            return;
+        }
+
+
+        /* -----------------------------------------
+           6. PROCURAR ARTIGO POR ID
+        ----------------------------------------- */
+
+        let artigo = null;
+
+        if (idSolicitado) {
+
+            artigo = artigos.find(
+                function (item) {
+
+                    return (
+                        item &&
+                        String(item.id || "")
+                            .trim()
+                            .toLowerCase() === idSolicitado
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* -----------------------------------------
+           7. PROCURAR POR SLUG
+        ----------------------------------------- */
+
+        if (!artigo) {
+
+            const slugPesquisa =
+                slugSolicitado || idSolicitado;
+
+            if (slugPesquisa) {
+
+                artigo = artigos.find(
+                    function (item) {
+
+                        return (
+                            item &&
+                            String(item.slug || "")
+                                .trim()
+                                .toLowerCase() === slugPesquisa
+                        );
+
+                    }
+                );
+
+            }
+
+        }
+
+
+        console.log(
+            "[KYNENCE ARTIGO] Resultado da pesquisa:",
+            artigo
+        );
+
+
+        /* -----------------------------------------
+           8. VALIDAR EXISTÊNCIA
+        ----------------------------------------- */
+
+        if (!artigo) {
 
             console.error(
-                "[KYNENCE] Erro na sincronização:",
-                error
+                "[KYNENCE ARTIGO] Artigo não encontrado.",
+                {
+                    idSolicitado,
+                    slugSolicitado,
+                    identificador,
+                    idsDisponiveis: artigos.map(
+                        item => item?.id
+                    )
+                }
             );
+
+            mostrarErroArtigo(
+                "Artigo não encontrado",
+                "O artigo que você procura não existe."
+            );
+
+            return;
         }
-    }
 
-    const artigos = obterCatalogoArtigos();
 
-    console.log(
-        "[KYNENCE] Artigos disponíveis:",
-        artigos.length
-    );
+        /* -----------------------------------------
+           9. VALIDAR PUBLICAÇÃO
+        ----------------------------------------- */
 
-    if (artigos.length === 0) {
-
-        mostrarErroArtigo(
-            "Artigo indisponível",
-            "O catálogo de artigos não foi carregado."
+        console.log(
+            "[KYNENCE ARTIGO] Estado de publicação:",
+            artigo.publicado
         );
 
-        return;
-    }
+        if (
+            artigo.publicado !== true &&
+            artigo.publicado !== "true"
+        ) {
 
-    if (!artigoId) {
+            mostrarErroArtigo(
+                "Artigo indisponível",
+                "Este artigo ainda não foi publicado."
+            );
 
-        mostrarErroArtigo(
-            "Artigo não encontrado",
-            "Nenhum artigo foi selecionado."
+            return;
+        }
+
+
+        /* -----------------------------------------
+           10. ATUALIZAR METADADOS
+        ----------------------------------------- */
+
+        atualizarMetadados(artigo);
+
+        console.log(
+            "[KYNENCE ARTIGO] Metadados atualizados."
         );
 
-        return;
-    }
 
-    console.log(
-        "[KYNENCE] ID solicitado:",
-        artigoId
-    );
+        /* -----------------------------------------
+           11. RENDERIZAR CONTEÚDO
+        ----------------------------------------- */
 
-    const artigo = encontrarArtigo();
+        renderizarConteudo(artigo);
 
-    if (!artigo) {
-
-        mostrarErroArtigo(
-            "Artigo não encontrado",
-            "O artigo que você procura não existe."
+        console.log(
+            "[KYNENCE ARTIGO] Conteúdo renderizado."
         );
 
-        return;
-    }
 
-    if (artigo.publicado !== true) {
+        /* -----------------------------------------
+           12. ARTIGOS RELACIONADOS
+        ----------------------------------------- */
 
-        mostrarErroArtigo(
-            "Artigo indisponível",
-            "Este artigo ainda não foi publicado."
+        renderizarArtigosRelacionados(artigo);
+
+
+        /* -----------------------------------------
+           13. CONFIRMAR INICIALIZAÇÃO
+        ----------------------------------------- */
+
+        console.log(
+            "[KYNENCE ARTIGO V1.2] Inicializado com sucesso:",
+            artigo.id
         );
 
-        return;
+    } catch (error) {
+
+        console.error(
+            "[KYNENCE ARTIGO] Erro durante a inicialização:",
+            error
+        );
+
+        mostrarErroArtigo(
+            "Erro ao carregar artigo",
+            "Ocorreu um problema ao apresentar este artigo. Tente novamente."
+        );
+
     }
 
-    console.log(
-        "[KYNENCE] Artigo encontrado:",
-        artigo
-    );
-
-    atualizarMetadados(artigo);
-
-    renderizarConteudo(artigo);
-
-    renderizarArtigosRelacionados(artigo);
-
-    console.log(
-        "[KYNENCE] Artigo inicializado com sucesso."
-    );
 }
-
-
-
+    
 
 /* =========================================================
    22. INICIALIZAÇÃO ROBUSTA
