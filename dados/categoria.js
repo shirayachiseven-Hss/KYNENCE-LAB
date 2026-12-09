@@ -528,6 +528,47 @@
     }
 
 
+/* =====================================================
+   10.1. MOSTRAR IMAGEM DA CATEGORIA
+===================================================== */
+
+
+    function mostrarImagemCategoria(categoria) {
+    
+        const hero = document.getElementById("categoryHero");
+    
+        if (!hero) {
+            console.warn("[KYNENCE] Banner da categoria não encontrado.");
+            return;
+        }
+    
+        const imagemUrl = String(categoria.imagem || "").trim();
+    
+        if (!imagemUrl) {
+            hero.classList.add("category-hero-no-image");
+            return;
+        }
+    
+        try {
+            const url = new URL(imagemUrl);
+    
+            if (url.protocol !== "https:" && url.protocol !== "http:") {
+                return;
+            }
+    
+            hero.style.backgroundImage =
+                `url("${url.href}")`;
+    
+            hero.classList.add("category-hero-has-image");
+    
+        } catch (erro) {
+            console.error("[KYNENCE] URL da imagem inválida:", erro);
+            hero.classList.add("category-hero-no-image");
+        }
+    }
+
+    
+
     /* =====================================================
        11. INICIAR CATEGORIA
     ===================================================== */
@@ -588,7 +629,10 @@
             return;
 
         }
+        
+        /* IMAGEM DA CATEGORIA */
 
+        mostrarImagemCategoria(categoriaAtual);
 
         /* TÍTULO DO DOCUMENTO */
 
@@ -659,30 +703,43 @@
     async function inicializarPaginaCategoria() {
 
         if (window.__KYNENCE_CATEGORIA_INICIALIZADA) {
-
             return;
-
         }
 
         window.__KYNENCE_CATEGORIA_INICIALIZADA = true;
 
         try {
 
-            if (
-                window.KYNENCE_ARTIGOS_READY &&
-                typeof window.KYNENCE_ARTIGOS_READY.then === "function"
-            ) {
+            console.log(
+                "[KYNENCE] A aguardar sincronização..."
+            );
 
-                await window.KYNENCE_ARTIGOS_READY;
+            // Aguardar o catálogo de artigos.
+            // Aguardar também o catálogo de categorias.
 
-            }
+            await Promise.allSettled([
+
+                window.KYNENCE_ARTIGOS_READY || Promise.resolve(),
+
+                window.KYNENCE_CATEGORIAS_READY || Promise.resolve()
+
+            ]);
+
+            console.log(
+                "[KYNENCE] Sincronização concluída."
+            );
+
+            console.log(
+                "[KYNENCE] Categorias disponíveis:",
+                window.KYNENCE_CATEGORIAS
+            );
 
             iniciarCategoria();
 
         } catch (erro) {
 
             console.error(
-                "[KYNENCE] Erro na sincronização dos artigos:",
+                "[KYNENCE] Erro na inicialização:",
                 erro
             );
 

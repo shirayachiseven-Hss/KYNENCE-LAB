@@ -1,130 +1,146 @@
- /* ==================================================
-    KYNENCE LAB
-    SISTEMA DE CATEGORIAS
-    V1.1
-    ================================================== */
 
+/* =========================================================
+   KYNENCE LAB
+   CATÁLOGO E SINCRONIZAÇÃO DE CATEGORIAS
+   V2.1
+   Suporte para imagens das categorias
+========================================================= */
 
-/*
-    Cada categoria possui:
+(function () {
+    "use strict";
 
-    - slug
-    - nome
-    - descricao
+    const categoriasBase = [
+        {
+            nome: "Finanças",
+            slug: "financas",
+            descricao: "Conteúdos para compreender melhor o dinheiro, orçamento, poupança e organização financeira.",
+            imagem: ""
+        },
+        {
+            nome: "Economia",
+            slug: "economia",
+            descricao: "Conteúdos sobre inflação, preços, moeda, mercados e atividade económica.",
+            imagem: ""
+        },
+        {
+            nome: "Investimentos",
+            slug: "investimentos",
+            descricao: "Informações sobre investimentos, risco, retorno e diversificação.",
+            imagem: ""
+        },
+        {
+            nome: "Educação Financeira",
+            slug: "educacao",
+            descricao: "Conhecimentos para desenvolver hábitos financeiros mais conscientes.",
+            imagem: ""
+        },
+        {
+            nome: "Trabalho & Renda",
+            slug: "trabalho",
+            descricao: "Conteúdos sobre trabalho, carreira, empreendedorismo e fontes de renda.",
+            imagem: ""
+        }
+    ];
 
-    O slug é utilizado nas URLs.
+    // Disponibilizar imediatamente o catálogo local.
+    window.KYNENCE_CATEGORIAS = categoriasBase;
+    window.categorias = categoriasBase;
 
-    Exemplo:
-
-    categoria.html?categoria=economia
-*/
-
-
-/* ==================================================
-   1. CATÁLOGO DE CATEGORIAS
-================================================== */
-
-const categorias = [
-
-    {
-        slug: "financas",
-
-        nome: "Finanças",
-
-        descricao:
-            "Conteúdos para compreender melhor o dinheiro, orçamento, poupança e organização financeira."
-    },
-
-
-    {
-        slug: "economia",
-
-        nome: "Economia",
-
-        descricao:
-            "Entenda inflação, preços, moeda, mercados e os principais conceitos da economia."
-    },
-
-
-    {
-        slug: "investimentos",
-
-        nome: "Investimentos",
-
-        descricao:
-            "Conheça conceitos fundamentais sobre investimentos, risco, retorno e diversificação."
-    },
-
-
-    {
-        slug: "educacao",
-
-        nome: "Educação Financeira",
-
-        descricao:
-            "Conceitos, explicações e guias para desenvolver conhecimentos sobre dinheiro e economia."
-    },
-
-
-    {
-        slug: "trabalho",
-
-        nome: "Trabalho & Renda",
-
-        descricao:
-            "Conteúdos sobre trabalho, carreira, empreendedorismo e diferentes formas de gerar renda."
+    function normalizarCategoria(item) {
+        return {
+            id: item.id || null,
+            nome: item.nome,
+            slug: item.slug,
+            descricao: item.descricao || "",
+            imagem: item.imagem || ""
+        };
     }
 
-];
+    async function sincronizarCategorias() {
+        const supabase = window.kynenceSupabase;
 
+        if (!supabase) {
+            console.warn(
+                "[KYNENCE CATEGORIAS] Supabase indisponível. A usar catálogo local."
+            );
 
-/* ==================================================
-   2. EXPORTAÇÃO OFICIAL KYNENCE
-================================================== */
+            return categoriasBase;
+        }
 
-/*
-    O sistema do KYNENCE LAB utiliza:
+        try {
+            console.log(
+                "[KYNENCE CATEGORIAS] Consultando Supabase..."
+            );
 
-    window.KYNENCE_CATEGORIAS
+            const { data, error } = await supabase
+                .from("categorias")
+                .select("id,nome,slug,descricao,imagem")
+                .order("nome", { ascending: true });
 
-    para acessar o catálogo em qualquer página.
+            if (error) {
+                throw error;
+            }
 
-    Isso evita depender diretamente da variável
-    "categorias" e mantém a mesma arquitetura
-    utilizada pelo artigos.js.
-*/
+            if (!Array.isArray(data)) {
+                throw new Error("Resposta inválida do Supabase.");
+            }
 
-window.KYNENCE_CATEGORIAS =
-    categorias;
+            const categoriasRemotas = data
+                .filter(item => item.nome && item.slug)
+                .map(normalizarCategoria);
 
+            // Preservar categorias locais que ainda não
+            // existem no banco de dados.
+            const mapa = new Map();
 
-/* ==================================================
-   3. COMPATIBILIDADE
-================================================== */
+            categoriasBase.forEach(item => {
+                mapa.set(item.slug, item);
+            });
 
-/*
-    Mantemos também:
+            categoriasRemotas.forEach(item => {
+                mapa.set(item.slug, item);
+            });
 
-    window.categorias
+            const resultado = Array.from(mapa.values());
 
-    para compatibilidade com versões anteriores
-    do sistema.
-*/
+            window.KYNENCE_CATEGORIAS = resultado;
+            window.categorias = resultado;
 
-window.categorias =
-    categorias;
+            console.log(
+                "[KYNENCE CATEGORIAS] Sincronização concluída."
+            );
 
+            console.log(
+                "[KYNENCE CATEGORIAS] Categorias do Supabase:",
+                categoriasRemotas.length
+            );
 
-/* ==================================================
-   4. LOG DE DESENVOLVIMENTO
-================================================== */
+            console.log(
+                "[KYNENCE CATEGORIAS] Total no catálogo:",
+                resultado.length
+            );
 
-console.log(
-    "[KYNENCE] Catálogo de categorias carregado:",
-    categorias.length
-);
+            console.log(
+                "[KYNENCE CATEGORIAS] Imagens disponíveis:",
+                categoriasRemotas.filter(item => item.imagem).length
+            );
 
+            return resultado;
 
-/* ==================================================
-   FIM DO CATÁLOGO
-================================================== */
+        } catch (error) {
+            console.error(
+                "[KYNENCE CATEGORIAS] Erro na sincronização:",
+                error
+            );
+
+            return categoriasBase;
+        }
+    }
+
+    window.KYNENCE_CATEGORIAS_READY =
+        sincronizarCategorias();
+
+    window.KYNENCE_SINCRONIZAR_CATEGORIAS =
+        sincronizarCategorias;
+
+})();
