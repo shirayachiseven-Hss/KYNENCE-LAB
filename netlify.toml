@@ -7,3 +7,9 @@
   to = "/.netlify/functions/sitemap"
   status = 200
   force = true
+
+[[redirects]]
+  from = "/artigos/artigo.html"
+  to = "/.netlify/functions/artigo"
+  status = 200
+  force = true
