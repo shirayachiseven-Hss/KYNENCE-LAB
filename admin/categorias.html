@@ -228,16 +228,36 @@
                 required
                 placeholder="Ex.: tecnologia">
 
+
             <label for="categoria-descricao">
                 Descrição
             </label>
-
+            
             <textarea
                 id="categoria-descricao"
                 rows="4"
                 maxlength="500"
                 placeholder="Descreve brevemente esta categoria...">
             </textarea>
+            
+            <!-- IMAGEM DA CATEGORIA -->
+            <label for="categoria-imagem">
+                Imagem da categoria
+            </label>
+            
+            <input
+                type="file"
+                id="categoria-imagem"
+                accept="image/jpeg,image/png,image/webp">
+            
+            <p class="image-help">
+                JPG, PNG ou WebP. Tamanho máximo: 5 MB.
+            </p>
+            
+            <div id="categoria-imagem-preview" class="category-image-preview">
+                <span>Pré-visualização da imagem</span>
+            </div>
+
 
             <div class="category-modal-actions">
 
