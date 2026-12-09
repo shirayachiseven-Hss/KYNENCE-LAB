@@ -141,7 +141,7 @@ function paginaErro(titulo, mensagem, statusCode) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapar(titulo)} — KYNENCE LAB</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <main class="article-page">
@@ -280,7 +280,7 @@ exports.handler = async function (event) {
 
 <title>${escapar(tituloSEO)}</title>
 <link rel="canonical" href="${escapar(canonica)}">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="/style.css">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="KYNENCE LAB">
@@ -301,7 +301,7 @@ ${imagem ? `<meta name="twitter:image" content="${escapar(imagem)}">` : ""}
 
 <header class="header">
 <div class="header-container">
-<a href="../index.html" class="logo" aria-label="KYNENCE LAB — Página inicial">
+<a href="/index.html" class="logo" aria-label="KYNENCE LAB — Página inicial">
 <span class="logo-main">KYNENCE</span>
 <span class="logo-lab">LAB</span>
 </a>
@@ -310,13 +310,13 @@ ${imagem ? `<meta name="twitter:image" content="${escapar(imagem)}">` : ""}
 aria-label="Abrir menu" aria-expanded="false" aria-controls="navigation">☰</button>
 
 <nav id="navigation" class="navigation" aria-label="Navegação principal">
-<a href="../pesquisa.html">🔎 Pesquisa</a>
-<a href="../index.html">Início</a>
-<a href="../categorias/categoria.html?categoria=financas">Finanças</a>
-<a href="../categorias/categoria.html?categoria=economia">Economia</a>
-<a href="../categorias/categoria.html?categoria=investimentos">Investimentos</a>
-<a href="../categorias/categoria.html?categoria=educacao">Educação</a>
-<a href="../index.html#sobre">Sobre</a>
+<a href="/pesquisa.html">🔎 Pesquisa</a>
+<a href="/index.html">Início</a>
+<a href="/categorias/categoria.html?categoria=financas">Finanças</a>
+<a href="/categorias/categoria.html?categoria=economia">Economia</a>
+<a href="/categorias/categoria.html?categoria=investimentos">Investimentos</a>
+<a href="/categorias/categoria.html?categoria=educacao">Educação</a>
+<a href="/index.html#sobre">Sobre</a>
 </nav>
 </div>
 </header>
@@ -369,14 +369,14 @@ ${conteudo || "<p>O conteúdo deste artigo ainda não está disponível.</p>"}
 <p>Entenda o dinheiro. Entenda a economia.</p>
 </div>
 <div class="footer-links">
-<a href="../index.html">Início</a>
-<a href="../categorias/categoria.html?categoria=financas">Finanças</a>
-<a href="../categorias/categoria.html?categoria=economia">Economia</a>
-<a href="../categorias/categoria.html?categoria=investimentos">Investimentos</a>
-<a href="../categorias/categoria.html?categoria=educacao">Educação Financeira</a>
-<a href="../categorias/categoria.html?categoria=trabalho">Trabalho &amp; Renda</a>
-<a href="../pesquisa.html">Pesquisa</a>
-<a href="../index.html#sobre">Sobre</a>
+<a href="/index.html">Início</a>
+<a href="/categorias/categoria.html?categoria=financas">Finanças</a>
+<a href="/categorias/categoria.html?categoria=economia">Economia</a>
+<a href="/categorias/categoria.html?categoria=investimentos">Investimentos</a>
+<a href="/categorias/categoria.html?categoria=educacao">Educação Financeira</a>
+<a href="/categorias/categoria.html?categoria=trabalho">Trabalho &amp; Renda</a>
+<a href="/pesquisa.html">Pesquisa</a>
+<a href="/index.html#sobre">Sobre</a>
 </div>
 </div>
 <div class="footer-bottom">
@@ -386,11 +386,11 @@ ${conteudo || "<p>O conteúdo deste artigo ainda não está disponível.</p>"}
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../dados/supabase.js"></script>
-<script src="../dados/artigos.js"></script>
-<script src="../dados/artigos-api.js"></script>
-<script src="script.js"></script>
-<script src="../dados/artigo.js"></script>
+<script src="/dados/supabase.js"></script>
+<script src="/dados/artigos.js"></script>
+<script src="/dados/artigos-api.js"></script>
+<script src="/script.js"></script>
+<script src="/dados/artigo.js"></script>
 
 </body>
 </html>`;
