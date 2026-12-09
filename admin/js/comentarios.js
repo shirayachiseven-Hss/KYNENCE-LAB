@@ -169,7 +169,9 @@
             const autor = criarElemento(
                 "span",
                 "comment-author",
-                comentario.profiles?.nome || "Utilizador"
+                comentario.nome ||
+                comentario.profiles?.nome ||
+                "Visitante"
             );
 
             const estadoComentario = criarElemento(
@@ -269,6 +271,7 @@
             .from("comentarios")
             .select(`
                 id,
+                nome,
                 conteudo,
                 aprovado,
                 created_at,
