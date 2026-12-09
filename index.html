@@ -240,102 +240,12 @@
         </div>
 
 
-        <div class="category-grid">
-
-            <a
-                href="categorias/categoria.html?categoria=financas"
-                class="category-card"
-            >
-
-                <span class="category-icon" aria-hidden="true">
-                    💰
-                </span>
-
-                <h3>Finanças</h3>
-
-                <p>
-                    Dinheiro, orçamento, poupança
-                    e organização financeira.
-                </p>
-
-            </a>
-
-
-            <a
-                href="categorias/categoria.html?categoria=economia"
-                class="category-card"
-            >
-
-                <span class="category-icon" aria-hidden="true">
-                    🌍
-                </span>
-
-                <h3>Economia</h3>
-
-                <p>
-                    Inflação, moeda, mercados
-                    e economia global.
-                </p>
-
-            </a>
-
-
-            <a
-                href="categorias/categoria.html?categoria=investimentos"
-                class="category-card"
-            >
-
-                <span class="category-icon" aria-hidden="true">
-                    📈
-                </span>
-
-                <h3>Investimentos</h3>
-
-                <p>
-                    Conceitos, risco, retorno
-                    e diversificação.
-                </p>
-
-            </a>
-
-
-            <a
-                href="categorias/categoria.html?categoria=trabalho"
-                class="category-card"
-            >
-
-                <span class="category-icon" aria-hidden="true">
-                    💼
-                </span>
-
-                <h3>Trabalho &amp; Renda</h3>
-
-                <p>
-                    Carreira, empreendedorismo,
-                    negócios e rendimento.
-                </p>
-
-            </a>
-
-
-            <a
-                href="categorias/categoria.html?categoria=educacao"
-                class="category-card"
-            >
-
-                <span class="category-icon" aria-hidden="true">
-                    🎓
-                </span>
-
-                <h3>Educação Financeira</h3>
-
-                <p>
-                    Conceitos financeiros
-                    explicados de forma simples.
-                </p>
-
-            </a>
-
+        <div class="category-grid" id="homeCategoryGrid">
+        
+            <div class="empty-state">
+                A carregar categorias...
+            </div>
+        
         </div>
 
     </section>
@@ -748,20 +658,23 @@
      SISTEMA EDITORIAL
      ORDEM ORIGINAL PRESERVADA
 ====================================================== -->
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script src="dados/supabase.js"></script>
+
+<script src="dados/categorias.js"></script>
 
 <script src="dados/artigos.js"></script>
 
 <script src="dados/artigos-api.js"></script>
 
 <script src="dados/indicadores.js"></script>
-
+    
 <script src="dados/kynence-api.js"></script>
 
 <script src="script.js"></script>
+
+<script src="dados/categorias-home.js"></script>
 
 </body>
 </html>

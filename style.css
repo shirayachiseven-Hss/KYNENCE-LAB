@@ -7901,3 +7901,221 @@ input:focus-visible {
 }
 
 
+/* =========================================================
+   KYNENCE LAB
+   CARTÕES EDITORIAIS DE CATEGORIAS
+========================================================= */
+
+.category-card {
+    position: relative;
+    min-height: 230px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    padding: 24px;
+    background-color: #142b40;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-decoration: none;
+    color: #ffffff;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.category-card.has-image {
+    background-color: #0B1F33;
+}
+
+.category-card.no-image {
+    background-image:
+        linear-gradient(135deg, #17334d, #0B1F33);
+}
+
+.category-card-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+.category-card .category-icon {
+    display: inline-flex;
+    margin-bottom: 12px;
+    font-size: 27px;
+}
+
+.category-card h3 {
+    margin: 0 0 9px;
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.category-card p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 95%;
+}
+
+@media (max-width: 600px) {
+    .category-card {
+        min-height: 200px;
+        padding: 19px;
+    }
+
+    .category-card h3 {
+        font-size: 19px;
+    }
+
+    .category-card p {
+        font-size: 13px;
+    }
+}
+
+
+/* =====================================================
+   KYNENCE LAB
+   IMAGEM INTERNA DAS CATEGORIAS
+===================================================== */
+
+.category-hero-image {
+    width: 100%;
+    height: 280px;
+    margin: 0 0 28px;
+    overflow: hidden;
+    background: #0B1F33;
+}
+
+.category-hero-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (max-width: 600px) {
+    .category-hero-image {
+        height: 190px;
+        margin-bottom: 22px;
+        border-radius: 12px;
+    }
+}
+
+
+/* =====================================================
+   KYNENCE LAB
+   BANNER EDITORIAL DAS CATEGORIAS
+===================================================== */
+
+.category-header {
+    padding: 35px 0;
+}
+
+.category-hero {
+    position: relative;
+    width: 100%;
+    min-height: 390px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: linear-gradient(135deg, #183750, #0B1F33);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    isolation: isolate;
+}
+
+.category-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 17, 30, 0.92) 0%,
+        rgba(5, 17, 30, 0.68) 48%,
+        rgba(5, 17, 30, 0.12) 100%
+    );
+}
+
+.category-hero-content {
+    width: 100%;
+    max-width: 780px;
+    padding: 48px;
+}
+
+.category-hero .article-category {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.category-hero h1 {
+    margin: 0 0 16px;
+    color: #ffffff;
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.12;
+    font-weight: 800;
+}
+
+.category-hero p {
+    max-width: 620px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.category-hero-no-image .category-hero-overlay {
+    background: linear-gradient(
+        120deg,
+        rgba(11, 31, 51, 0.98),
+        rgba(25, 65, 91, 0.82)
+    );
+}
+
+@media (max-width: 600px) {
+
+    .category-header {
+        padding: 20px 0;
+    }
+
+    .category-hero {
+        min-height: 300px;
+        border-radius: 14px;
+    }
+
+    .category-hero-overlay {
+        background: linear-gradient(
+            0deg,
+            rgba(5, 17, 30, 0.94) 0%,
+            rgba(5, 17, 30, 0.58) 65%,
+            rgba(5, 17, 30, 0.15) 100%
+        );
+    }
+
+    .category-hero-content {
+        padding: 25px;
+    }
+
+    .category-hero h1 {
+        font-size: 34px;
+    }
+
+    .category-hero p {
+        font-size: 14px;
+    }
+}
+
