@@ -148,7 +148,7 @@ function paginaErro(titulo, mensagem, statusCode) {
 <section class="article-error container">
 <h1>${escapar(titulo)}</h1>
 <p>${escapar(mensagem)}</p>
-<a class="article-link" href="../index.html">Voltar para a Home</a>
+<a class="article-link" href="/index.html">Voltar para a Home</a>
 </section>
 </main>
 </body>
