@@ -276,6 +276,21 @@ exports.handler = async function (event) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B1F33">
 <meta name="description" content="${escapar(descricao)}">
+
+<!-- GOOGLE ANALYTICS 4 — KYNENCE LAB -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9KFE2X5SLN"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+    gtag('config', 'G-9KFE2X5SLN');
+</script>
+<!-- FIM GOOGLE ANALYTICS -->
+
 <meta name="robots" content="index, follow">
 
 <title>${escapar(tituloSEO)}</title>
